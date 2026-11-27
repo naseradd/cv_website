@@ -3,7 +3,8 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "python3 scripts/preview.py --dev",
+    "preview": "python3 scripts/preview.py",
     "build": "next build",
     "start": "next start",
     "deploy": "sh deploy.sh",

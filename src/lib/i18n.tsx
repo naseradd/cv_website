@@ -212,11 +212,26 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en')
 
   useEffect(() => {
+    const freelance = /^\/freelance\/?$/.test(window.location.pathname)
+    if (freelance) {
+      const explicit = new URLSearchParams(window.location.search).get('lang')
+      if (explicit === 'en' || explicit === 'fr') {
+        setLangState(explicit)
+        return
+      }
+    }
     try {
       const saved = localStorage.getItem('portfolio-language')
-      if (saved === 'en' || saved === 'fr') setLangState(saved)
+      if (saved === 'en' || saved === 'fr') {
+        setLangState(saved)
+        return
+      }
     } catch {
-      /* Storage may be disabled; English remains the default. */
+      /* Browser preferences still work when storage is unavailable. */
+    }
+    if (freelance) {
+      const preferred = navigator.languages.find(value => /^(fr|en)(-|$)/i.test(value))
+      setLangState(preferred?.toLowerCase().startsWith('fr') ? 'fr' : 'en')
     }
   }, [])
 
@@ -237,6 +252,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       localStorage.setItem('portfolio-language', next)
     } catch {
       /* Session-only choice when storage is unavailable. */
+    }
+    if (/^\/freelance\/?$/.test(window.location.pathname)) {
+      const url = new URL(window.location.href)
+      url.searchParams.set('lang', next)
+      window.history.replaceState(window.history.state, '', url)
     }
     const doc = document as DocumentWithTransition
     if (

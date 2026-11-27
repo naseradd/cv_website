@@ -13,7 +13,7 @@ npm run typecheck
 npm run test:e2e
 ```
 
-Les tests navigateur utilisent Google Chrome installé et Python 3 pour servir `out/`.
+Les tests navigateur utilisent Google Chrome installé et le serveur de prévisualisation Python 3, avec une boîte de réception isolée dans `test-results/quote-inbox`.
 Ils couvrent FR/EN à 375, 768 et 1440 px, les contrôles clavier, le panneau CV,
 le téléchargement et l’intégrité des PDF, la mémorisation de langue, le mode sans
 animations, le contenu sans JavaScript et les contrôles automatisés d’accessibilité axe.
@@ -27,12 +27,19 @@ Pour contrôler une version publiée : `SITE_URL=https://www.dany-naser.com npm 
 - `src/data/personal.ts` : identité et liens de contact.
 - `src/app/globals.css` : styles responsive et effets, avec réduction du mouvement.
 
-L’anglais est la langue initiale. Le choix FR/EN est mémorisé localement ; le site
+L’accueil démarre en anglais. Sur la page freelance, `?lang=fr` et `?lang=en` priment sur la préférence enregistrée, puis sur la langue du navigateur. Le HTML sans JavaScript est en anglais. Le site
 reste utilisable si le stockage navigateur est désactivé. Les illustrations des projets
 sont schématiques : elles n’exposent aucune donnée financière ou interne réelle.
 Photo Dash est présenté comme un produit personnel en développement.
 
-La page `/freelance/` présente les missions et le formulaire de demande de soumission en français et en anglais. Le formulaire prépare un courriel adressé à Dany ou permet de copier la demande. Les textes et la mise en page sont dans `src/app/freelance/`.
+La page `/freelance/` présente le suivi des demandes et des approbations, avec une démonstration. Le formulaire envoie le besoin et le courriel du prospect par POST. Les textes et la mise en page sont dans `src/app/freelance/`.
+
+## Réception des demandes
+
+- `npm run dev` démarre Next et le récepteur local. Pour essayer l’export statique, exécuter `npm run build` puis `npm run preview`. L’aperçu écoute sur `127.0.0.1:4194`.
+- Chaque demande locale est enregistrée comme fichier `.eml` privé. On peut l’ouvrir dans Mail et répondre au prospect. Le dossier par défaut est `~/Library/Application Support/Dany Freelance/Requests`. L’option `--inbox` permet de le choisir, par exemple `npm run preview -- --inbox "/Users/naseradd/Documents/ChatGPT/Freelance/Demandes reçues"`.
+- Pour le site public sur GitHub Pages, renseigner la variable de dépôt `FREELANCE_QUOTE_ENDPOINT` avec l’URL HTTPS d’un récepteur actif associé à `contact@dany-naser.com`. Le workflow l’injecte dans `NEXT_PUBLIC_QUOTE_ENDPOINT` au build. Cette URL sera publique. Un formulaire Formspree fournit par exemple une URL de la forme `https://formspree.io/f/<id>`. Configurer la réception et la notification au destinataire avant publication. [Documentation Formspree](https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax/)
+- Le récepteur doit accepter le POST HTML classique et le POST encodé en formulaire avec `Accept: application/json` depuis le domaine du portfolio. Pour ce dernier, la page attend une réponse 2xx avec `{"ok":true}` ou une réponse de succès Formspree avec `next`. Si la réception échoue, le visiteur garde sa saisie et peut réessayer. Le mode local ne transmet aucun courriel sur Internet.
 
 ## Mettre à jour les CV
 

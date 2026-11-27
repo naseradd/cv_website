@@ -1,25 +1,17 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { readFileSync, readdirSync } from 'node:fs'
 
 for (const width of [375, 1440]) {
   test(
-    'freelance navigation, quote and accessibility at ' + width,
-    async ({ page, context }) => {
+    'freelance demo, quote and accessibility at ' + width,
+    async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
-      await page.setViewportSize({ width, height: 900 })
-      await page.goto('/')
-      if (width === 375)
-        await page.getByRole('button', { name: 'Menu', exact: true }).click()
-      await page
-        .getByRole('navigation')
-        .getByRole('link', { name: 'Freelance', exact: true })
-        .click()
-      await expect(page).toHaveURL(/\/freelance\/$/)
-      await expect(page.locator('h1')).toHaveText('Internal tools & automation')
-      await page.getByRole('button', { name: 'Français' }).click()
-      await expect(page.locator('h1')).toHaveText(
-        'Outils internes et automatisation',
-      )
+      await page.setViewportSize({ width, height: 812 })
+      await page.goto('/freelance/?lang=fr')
+      await expect(page.locator('h1')).toContainText('suivre vos approbations')
+      const cta = page.getByRole('link', { name: 'Demander une soumission' })
+      await expect(cta).toBeInViewport({ ratio: 1 })
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -29,43 +21,97 @@ for (const width of [375, 1440]) {
         path: 'test-results/freelance-' + width + '.png',
         fullPage: true,
       })
+      await page.getByRole('button', { name: 'Approuver la demande' }).click()
+      await expect(page.locator('.ticket-next')).toContainText(
+        'passer la commande',
+      )
+      await page.getByRole('button', { name: 'Recommencer' }).click()
+      await expect(
+        page.locator('.request-route [aria-current=step]'),
+      ).toHaveText('Validation')
+
       const audit = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
         .analyze()
-      expect(audit.violations.map((v) => v.id)).toEqual([])
-      await page.getByRole('link', { name: 'Demander une soumission' }).click()
-      await page.locator('#workflow').fill('Comparer deux fichiers')
-      await page.locator('#timing').fill('Décembre')
-      await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-      await page.getByRole('button', { name: 'Copier la demande' }).click()
-      await expect(page.getByRole('status')).toHaveText('Demande copiée.')
+      expect(audit.violations.map((v) => [v.id, v.nodes.map(n => n.target)])).toEqual([])
+      await cta.click()
+      // Intercept the receiver on arbitrary SITE_URL targets, including a published portfolio.
+      const form = page.locator('form.quote-form')
+      const endpoint = await form.evaluate(
+        (element: HTMLFormElement) => element.action,
+      )
+      const email = 'review@example.test'
+      const message = 'Les responsables approuvent les achats par courriel.'
+      await page.route(endpoint, (route) =>
+        route.fulfill({ status: 503, json: { ok: false } }),
+      )
+      await form.getByRole('button').click()
       expect(
-        await page.evaluate(() => navigator.clipboard.readText()),
-      ).toContain('Décembre')
-      await page.evaluate(() =>
-        Object.defineProperty(navigator, 'clipboard', { value: undefined }),
-      )
-      await page.getByRole('button', { name: 'Copier la demande' }).click()
-      await expect(page.getByLabel('Texte du courriel')).toHaveValue(
-        /Comparer deux fichiers/,
-      )
-      await page.getByRole('button', { name: 'Préparer le courriel' }).click()
-      await expect(page.getByRole('status')).toContainText(
-        'Si votre messagerie',
-      )
+        await form
+          .locator('input[name=email]')
+          .evaluate((el: HTMLInputElement) => el.validity.valueMissing),
+      ).toBe(true)
+      await form.getByLabel('Votre courriel').fill(email)
+      await form.locator('textarea').fill(message)
+      await form.getByRole('button').click()
+      await expect(form.getByRole('alert')).toBeVisible()
+      await expect(form.locator('textarea')).toHaveValue(message)
+      await page.unroute(endpoint)
+      await page.route(endpoint, async (route) => {
+        const fields = new URLSearchParams(route.request().postData() || '')
+        expect(fields.get('message')).toBe(message)
+        expect(fields.get('email')).toBe(email)
+        await route.fulfill({ status: 200, json: { ok: true } })
+      })
+      await form.getByRole('button').click()
+      await expect(page.getByRole('status')).toContainText('Demande reçue')
+      await expect(page.getByRole('status')).toBeFocused()
     },
   )
 }
 
-test('static freelance contact works without JavaScript', async ({
+test('French deep link and language preference', async ({ browser }) => {
+  const page = await browser.newPage({ locale: 'fr-CA' })
+  await page.goto('/freelance/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+  await page.getByRole('button', { name: 'English', exact: true }).click()
+  await expect(page).toHaveURL(/lang=en/)
+  await page.goto('/freelance/?lang=fr')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+  await page.close()
+})
+
+test('native POST reaches the isolated inbox with JavaScript disabled', async ({
   browser,
 }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false })
+  test.skip(
+    !!process.env.SITE_URL,
+    'Real submissions run only against the temporary test inbox.',
+  )
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    reducedMotion: 'reduce',
+  })
   await page.goto('/freelance/')
-  await expect(page.locator('h1')).toHaveText('Internal tools & automation')
+  const email = 'test@example.invalid'
+  const message = 'Test de remise ' + Date.now()
+  const form = page.locator('form.quote-form')
+  await expect(form).toHaveAttribute('action', '/api/quote')
+  await form.locator('[name=email]').fill(email)
+  await form.locator('textarea').fill(message)
+  await form.getByRole('button').focus()
+  await page.keyboard.press('Enter')
   await expect(
-    page.getByRole('link', { name: 'Email me directly' }),
-  ).toHaveAttribute('href', /^mailto:/)
-  await expect(page.locator('.quote-form')).toBeHidden()
+    page.getByRole('heading', { name: 'Request received' }),
+  ).toBeVisible()
+  const inbox = 'test-results/quote-inbox'
+  const received = readdirSync(inbox)
+    .filter((f) => f.endsWith('.eml'))
+    .map((f) => readFileSync(inbox + '/' + f, 'utf8'))
+  expect(
+    received.some(
+      (mail) => mail.includes(message) && mail.includes('Reply-To: ' + email),
+    ),
+  ).toBe(true)
   await page.close()
 })
