@@ -22,7 +22,7 @@ export const site = {
     heroRole: 'Engineering Team Lead',
     heroSubtitle: 'Web applications, business tools and distributed systems',
     heroBio:
-      'I’m an Engineering Team Lead at Ubisoft, working on Rainbow Six Siege. I develop monetization tools and also take on freelance projects involving web applications and business software.',
+      'At Ubisoft Montréal, I lead the team behind Rainbow Six Siege’s internal monetization tools and own their roadmap. In my freelance work, I build tools for teams that still run part of their operations by hand.',
     cta: 'Let’s talk about your project',
     workCta: 'View my projects',
     proof: [
@@ -175,7 +175,7 @@ export const site = {
     cvDownload: 'Download',
     cvDialog: 'Résumé / CV',
     cvDescription: 'Choose a language to view or download the PDF.',
-    cvVersion: 'PDF · V3 · April 2026',
+    cvVersion: 'PDF · V4 · November 2026',
     backTop: 'Back to top',
   },
   fr: {
@@ -188,7 +188,7 @@ export const site = {
     heroRole: 'Engineering Team Lead',
     heroSubtitle: 'Applications web, outils métier et systèmes distribués',
     heroBio:
-      'Je suis Engineering Team Lead chez Ubisoft, sur Rainbow Six Siege. Je développe des outils de monétisation et travaille aussi en freelance sur des applications web et des outils métier.',
+      'Chez Ubisoft Montréal, je dirige l’équipe qui développe les outils internes de monétisation de Rainbow Six Siege et j’en définis la feuille de route. En freelance, je crée des outils pour les équipes qui gèrent encore une partie de leurs opérations à la main.',
     cta: 'Parlons de votre projet',
     workCta: 'Voir mes réalisations',
     proof: [
@@ -350,7 +350,7 @@ export const site = {
     cvDialog: 'CV / Résumé',
     cvDescription:
       'Choisissez une langue pour consulter ou télécharger le PDF.',
-    cvVersion: 'PDF · V3 · Avril 2026',
+    cvVersion: 'PDF · V4 · novembre 2026',
     backTop: 'Retour en haut',
   },
 } as const

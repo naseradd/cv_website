@@ -32,6 +32,8 @@ reste utilisable si le stockage navigateur est désactivé. Les illustrations de
 sont schématiques : elles n’exposent aucune donnée financière ou interne réelle.
 Photo Dash est présenté comme un produit personnel en développement.
 
+La page `/freelance/` présente les missions et le formulaire de demande de soumission en français et en anglais. Le formulaire prépare un courriel adressé à Dany ou permet de copier la demande. Les textes et la mise en page sont dans `src/app/freelance/`.
+
 ## Mettre à jour les CV
 
 Remplacer ces fichiers en conservant leurs noms pour ne pas casser les liens partagés :
@@ -39,7 +41,7 @@ Remplacer ces fichiers en conservant leurs noms pour ne pas casser les liens par
 - `public/cv/dany-naser-addin-fr.pdf`
 - `public/cv/dany-naser-addin-en.pdf`
 
-Versions initiales : PDF V3 d’avril 2026, copies inchangées des documents fournis.
+Les PDF V4 de novembre 2026 distinguent le poste de programmeur outils et le rôle de Team Lead pris en mai 2026.
 Si la version change, mettre à jour `cvVersion` dans les deux langues de `src/data/site.ts`.
 Le site n’accède jamais à iCloud à l’exécution.
 

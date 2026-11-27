@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="shell footer-inner">
         <div>
-          <a className="wordmark" href="#hero">
+          <a className="wordmark" href="/">
             Dany Naser Addin
             <span className="brand-dot" />
           </a>

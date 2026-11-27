@@ -106,8 +106,8 @@ export function Hero() {
             <p className="hero-subtitle">{copy.heroSubtitle}</p>
             <p className="hero-bio">{copy.heroBio}</p>
             <div className="hero-actions">
-              <a className="button-primary" href="#contact">
-                {copy.cta}
+              <a className="button-primary" href="/freelance/">
+                {lang === 'fr' ? 'Mes services freelance' : 'Freelance services'}
                 <ArrowUpRight size={18} />
               </a>
               <a className="text-link" href="#projects">

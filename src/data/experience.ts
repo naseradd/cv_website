@@ -2,8 +2,7 @@ export interface Experience {
   id: string
   company: string
   role: { en: string; fr: string }
-  period: string
-  periodShort: string
+  period: { en: string; fr: string }
   current?: boolean
   logo: string
   highlights: { en: string[]; fr: string[] }
@@ -19,28 +18,48 @@ export const experiences: Experience[] = [
       en: 'Engineering Team Lead — Rainbow Six Siege',
       fr: 'Engineering Team Lead — Rainbow Six Siege',
     },
-    period: 'Jun 2022 – Present',
-    periodShort: '2022 → Now',
+    period: { en: 'May 2026 – Present', fr: 'Mai 2026 – aujourd’hui' },
     current: true,
     logo: '/images/logos/ubisoft.png',
     description: {
-      fr: 'Développement et maintenance des outils de monétisation de Rainbow Six Siege.',
-      en: 'Development and maintenance of monetization tooling for Rainbow Six Siege.',
+      fr: 'Je pilote les outils internes de monétisation de Rainbow Six Siege et leur feuille de route.',
+      en: 'I lead the team behind Rainbow Six Siege’s internal monetization tools and own the product roadmap.',
     },
     highlights: {
       fr: [
-        'Je coordonne les choix techniques, la planification des sprints et le travail avec les autres équipes.',
-        'J’ai développé les outils de configuration des données et de déploiement vers les services cloud.',
-        'J’ai travaillé sur la synchronisation des inventaires, les corrections de données et les migrations d’accès.',
-        'J’interviens sur les incidents de production, les migrations de bases de données et les tests de bout en bout.',
-        'J’accompagne les développeurs juniors et les stagiaires, anime des présentations techniques et rédige la documentation.',
+        'Je coordonne sept développeurs front-end, back-end et full-stack et deux designers UX, en collaboration avec le Tech Lead.',
+        'J’examine les nouvelles demandes, définis les priorités et suis les fonctionnalités jusqu’à leur mise en production. J’assure aussi le soutien du produit existant.',
       ],
       en: [
-        'I coordinate technical decisions, sprint planning and work with other teams.',
-        'I developed tools for configuring data and deploying it to cloud services.',
+        'I coordinate seven front-end, back-end and full-stack developers and two UX designers, working alongside the Tech Lead.',
+        'I evaluate new requests, set priorities and track features through release and deployment. I also support teams using the existing product.',
+      ],
+    },
+    stack: ['Go', 'C#/.NET', 'TypeScript', 'Vue.js', 'Kubernetes'],
+  },
+  {
+    id: 'ubisoft-tools',
+    company: 'Ubisoft',
+    role: {
+      en: 'Tools Programmer — Rainbow Six Siege',
+      fr: 'Programmeur outils — Rainbow Six Siege',
+    },
+    period: { en: 'Jun 2022 – Apr 2026', fr: 'Juin 2022 – avril 2026' },
+    logo: '/images/logos/ubisoft.png',
+    description: {
+      fr: 'J’ai développé les outils qui permettent aux équipes de production de configurer les données de monétisation et de les déployer dans les services cloud du jeu.',
+      en: 'I built the tools that production teams use to configure monetization data and deploy it to the game’s cloud services.',
+    },
+    highlights: {
+      fr: [
+        'J’ai travaillé sur la synchronisation des inventaires, les corrections de données et les migrations d’accès.',
+        'J’ai pris en charge des incidents de production, des migrations de bases de données et des tests de bout en bout.',
+        'J’ai accompagné des développeurs juniors et des stagiaires, animé des présentations techniques et rédigé la documentation.',
+      ],
+      en: [
         'I worked on inventory synchronization, data corrections and access migrations.',
-        'I handle production incidents, database migrations and end-to-end tests.',
-        'I mentor junior developers and interns, give technical presentations and write documentation.',
+        'I handled production incidents, database migrations and end-to-end tests.',
+        'I mentored junior developers and interns, gave technical presentations and wrote documentation.',
       ],
     },
     stack: [
@@ -66,8 +85,7 @@ export const experiences: Experience[] = [
       en: 'Fullstack Software Developer',
       fr: 'Développeur Logiciel Fullstack',
     },
-    period: 'Feb 2021 – Jun 2022',
-    periodShort: '2021 → 2022',
+    period: { en: 'Feb 2021 – Jun 2022', fr: 'Févr. 2021 – juin 2022' },
     logo: '/images/logos/aspentech.jpg',
     description: {
       fr: 'Développement de services .NET et d’applications web Vue.js pour des logiciels d’entreprise.',
@@ -92,8 +110,7 @@ export const experiences: Experience[] = [
       en: 'Research Engineer — XR & Autonomous Systems',
       fr: 'Ingénieur de Recherche — XR & Systèmes Autonomes',
     },
-    period: 'Sep 2018 – Dec 2020',
-    periodShort: '2018 → 2020',
+    period: { en: 'Sep 2018 – Dec 2020', fr: 'Sept. 2018 – déc. 2020' },
     logo: '/images/logos/polytechnique.png',
     description: {
       fr: 'Recherche sur les interfaces en réalité augmentée pour la supervision de systèmes autonomes.',

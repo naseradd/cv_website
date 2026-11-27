@@ -6,7 +6,7 @@ import { site } from '@/data/site'
 import { ResumeButton } from '@/components/ui/Resume'
 
 const anchors = ['#expertise', '#projects', '#experience', '#contact']
-export function Navbar() {
+export function Navbar({ freelance = false }: { freelance?: boolean }) {
   const { lang, setLang } = useLang()
   const copy = site[lang]
   const [open, setOpen] = useState(false)
@@ -64,7 +64,7 @@ export function Navbar() {
         }}
       >
         <div className="nav-inner">
-          <a href="#hero" className="wordmark" onClick={() => setOpen(false)}>
+          <a href={freelance ? '/' : '#hero'} className="wordmark" onClick={() => setOpen(false)}>
             Dany<span className="wordmark-rest"> Naser Addin</span>
             <span className="brand-dot" />
           </a>
@@ -72,12 +72,13 @@ export function Navbar() {
             {anchors.map((href, i) => (
               <a
                 key={href}
-                href={href}
+                href={freelance ? '/' + href : href}
                 aria-current={active === href ? 'location' : undefined}
               >
                 {copy.nav[i]}
               </a>
             ))}
+            <a href="/freelance/" aria-current={freelance ? 'page' : undefined}>Freelance</a>
           </div>
           <div className="nav-controls">
             <div
@@ -111,11 +112,12 @@ export function Navbar() {
         </div>
         <div className="mobile-links" id="mobile-navigation" hidden={!open}>
           {anchors.map((href, i) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
+            <a key={href} href={freelance ? '/' + href : href} onClick={() => setOpen(false)}>
               {copy.nav[i]}
               <span>0{i + 1}</span>
             </a>
           ))}
+          <a href="/freelance/" aria-current={freelance ? 'page' : undefined} onClick={() => setOpen(false)}>Freelance</a>
         </div>
       </nav>
     </>

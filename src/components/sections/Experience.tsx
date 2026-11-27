@@ -75,7 +75,7 @@ export function Experience() {
                     {/* Year */}
                     <div className="pt-1">
                       <p className="text-xs font-semibold text-[#333] whitespace-pre-line leading-snug">
-                        {exp.periodShort.replace(' → ', '\n→ ')}
+                        {exp.period[lang]}
                       </p>
                     </div>
 

@@ -1,0 +1,88 @@
+export const freelanceCopy = {
+  fr: {
+    title: 'Outils internes et automatisation',
+    intro:
+      'Votre équipe recopie les mêmes données chaque semaine ? Je développe des outils qui relient vos fichiers, vos API et les personnes qui valident le résultat.',
+    cta: 'Demander une soumission',
+    example: 'Exemple de mission',
+    file: 'Import de données',
+    rows: 'lignes lues',
+    ready: 'prêtes à importer',
+    review: 'à vérifier',
+    check: 'Réviser les lignes signalées',
+    services: 'Quel flux simplifier ?',
+    options: [
+      [
+        'Fiabiliser un import',
+        'Repérer les doublons et les champs manquants dans un fichier. La personne responsable corrige les lignes signalées avant le passage en production.',
+      ],
+      [
+        'Simplifier un outil interne',
+        'Remplacer les allers-retours entre un tableur et des courriels par une vue où l’équipe suit les demandes et valide la prochaine étape.',
+      ],
+      [
+        'Réunir des données d’API',
+        'Rapprocher les données de deux services et afficher les écarts dans un tableau que l’équipe peut utiliser pour décider quoi traiter.',
+      ],
+    ],
+    quote: 'Parlons de votre flux.',
+    desc: 'Lors du premier échange, on choisit un flux, un exemple représentatif et un critère de réussite. Je vous propose ensuite un prototype ou une petite livraison, avec les consignes pour la reprendre.',
+    problem: 'Que faites-vous à la main aujourd’hui ?',
+    hint: 'Ex. Chaque vendredi, je compare deux exports pour repérer les commandes manquantes.',
+    timing: 'Échéance souhaitée (facultatif)',
+    timingHint: 'Ex. Avant la fin du trimestre',
+    open: 'Préparer le courriel',
+    copy: 'Copier la demande',
+    note: 'Le bouton prépare un brouillon dans votre messagerie. Vous pourrez le relire et l’envoyer.',
+    direct: 'Écrire directement',
+    subject: 'Demande de soumission freelance',
+    copied: 'Demande copiée.',
+    manual: 'Sélectionnez et copiez le texte ci-dessous.',
+    opened:
+      'Si votre messagerie ne s’ouvre pas, copiez la demande et envoyez-la à l’adresse affichée.',
+    draft: 'Texte du courriel',
+  },
+  en: {
+    title: 'Internal tools & automation',
+    intro:
+      'Does your team copy the same data every week? I build tools that connect your files and APIs with the people who review the results.',
+    cta: 'Request a quote',
+    example: 'Example engagement',
+    file: 'Data import',
+    rows: 'rows read',
+    ready: 'ready to import',
+    review: 'need review',
+    check: 'Review flagged rows',
+    services: 'Which workflow slows you down?',
+    options: [
+      [
+        'Validate an import',
+        'Catch duplicates and missing fields in a file. The person running the import can fix flagged rows before releasing the data to production.',
+      ],
+      [
+        'Simplify an internal tool',
+        'Replace the back-and-forth between spreadsheets and email with a shared view where the team can track requests and approve the next step.',
+      ],
+      [
+        'Bring API data together',
+        'Reconcile records from two services and show discrepancies in a dashboard your team can use to decide what needs attention.',
+      ],
+    ],
+    quote: 'Tell me about your workflow.',
+    desc: 'On our first call, we pick one workflow, a representative example and a way to measure success. I then propose a prototype or a small delivery with instructions your team can use to run it.',
+    problem: 'What do you do manually today?',
+    hint: 'E.g. Every Friday I compare two exports to find missing orders.',
+    timing: 'Preferred timing (optional)',
+    timingHint: 'E.g. Before the end of the quarter',
+    open: 'Prepare email',
+    copy: 'Copy request',
+    note: 'This prepares a draft in your email app. You can review and send it there.',
+    direct: 'Email me directly',
+    subject: 'Freelance quote request',
+    copied: 'Request copied.',
+    manual: 'Select and copy the text below.',
+    opened:
+      'If your email app does not open, copy the request and send it to the address shown.',
+    draft: 'Email text',
+  },
+}

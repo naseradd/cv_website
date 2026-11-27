@@ -372,9 +372,7 @@ export function Career() {
           >
             <summary>
               <span className="career-period">
-                {experience.current
-                  ? `2022 — ${copy.current}`
-                  : experience.periodShort.replace(' → ', ' — ')}
+                {experience.period[lang]}
               </span>
               <span className="career-heading">
                 <span>{experience.company}</span>
