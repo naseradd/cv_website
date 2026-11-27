@@ -41,7 +41,7 @@ Remplacer ces fichiers en conservant leurs noms pour ne pas casser les liens par
 - `public/cv/dany-naser-addin-fr.pdf`
 - `public/cv/dany-naser-addin-en.pdf`
 
-Les PDF V4 de novembre 2026 distinguent le poste de programmeur outils et le rôle de Team Lead pris en mai 2026.
+Les PDF V4 de novembre 2026 reprennent la structure de la V3. Une puce dans l’expérience Programmeur Outils chez Ubisoft indique la prise de rôle de Team Lead en mai 2026.
 Si la version change, mettre à jour `cvVersion` dans les deux langues de `src/data/site.ts`.
 Le site n’accède jamais à iCloud à l’exécution.
 
