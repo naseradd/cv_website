@@ -3,6 +3,7 @@ import { useId, useRef } from 'react'
 import { ArrowUpRight, Download, FileText, X } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
 import { resumes, site } from '@/data/site'
+import { trackResumeDownload } from '@/lib/analytics'
 
 export function ResumeLinks() {
   const { lang } = useLang()
@@ -27,6 +28,7 @@ export function ResumeLinks() {
           <a
             href={resume.href}
             download
+            onClick={() => trackResumeDownload(resume.lang)}
             aria-label={`${copy.cvDownload} — ${resume.label}`}
           >
             <Download size={17} />

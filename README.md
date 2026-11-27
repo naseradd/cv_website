@@ -43,6 +43,14 @@ L’accueil `/` présente les trois mandats et des réalisations de Dany. L’an
 - Les notifications viennent de `submissions@formsubmit.co` avec l’objet `Demande de soumission freelance` ou `Freelance quote request`. Si une demande manque, rechercher aussi cet expéditeur dans les indésirables de la boîte qui reçoit les courriels transférés.
 - Pour un essai hors ligne, construire avec `NEXT_PUBLIC_QUOTE_ENDPOINT=/api/quote npm run build`. Les tests automatisés interceptent les envois externes.
 
+## Mesure d’audience
+
+GitHub Pages lit la variable de dépôt `GA4_MEASUREMENT_ID` pour le domaine public. La préférence de confidentialité du visiteur commande le chargement de Google Analytics. Les paramètres publicitaires sont désactivés.
+
+Les rapports d’acquisition donnent la provenance du trafic. Dans le rapport « Événements », `cv_download` compte les clics de téléchargement du CV et `generate_lead` compte les confirmations positives du récepteur de soumissions dans le formulaire interactif. Les deux événements ne contiennent ni courriel ni texte de la demande. Les envois HTML sans JavaScript ne sont pas mesurés.
+
+Pour tester hors production, construire puis lancer les tests avec le même `NEXT_PUBLIC_GA4_MEASUREMENT_ID=G-TEST000001`. Le scénario Analytics simule le domaine et les deux services externes.
+
 ## Mettre à jour les CV
 
 Remplacer ces fichiers en conservant leurs noms pour ne pas casser les liens partagés :

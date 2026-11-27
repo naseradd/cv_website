@@ -1572,6 +1572,37 @@ h3 {
   padding-block: 35px;
   background: #0e0c10;
 }
+.privacy-trigger {
+  display: inline-block;
+  padding-block: 8px;
+  color: #c9c2d4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+.analytics-notice {
+  position: fixed;
+  z-index: 54;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  width: min(440px, calc(100% - 24px));
+  padding: 16px 20px;
+  border: 1px solid #5c4e67;
+  border-radius: 10px;
+  background: #201b26;
+  color: #f3eff8;
+  box-shadow: 0 8px 32px #0006;
+}
+.analytics-notice h2 { font-size: 20px; letter-spacing: -.025em; }
+.analytics-notice p { margin-block: 8px; font-size: 14px; line-height: 1.45; }
+.analytics-notice > div { display: flex; gap: 8px; }
+.analytics-notice button {
+  min-height: 40px;
+  padding: 6px 15px;
+  border: 1px solid #9985ae;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.analytics-notice button:hover, .analytics-notice button:focus-visible { background: #42354e; }
 .footer-inner {
   display: flex;
   justify-content: space-between;

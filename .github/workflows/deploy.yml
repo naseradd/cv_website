@@ -34,8 +34,10 @@ jobs:
       - name: Build with the public quote receiver
         env:
           NEXT_PUBLIC_QUOTE_ENDPOINT: ${{ vars.FREELANCE_QUOTE_ENDPOINT }}
+          NEXT_PUBLIC_GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
         run: |
           node -e "const url = new URL(process.env.NEXT_PUBLIC_QUOTE_ENDPOINT); if (url.protocol !== 'https:') throw Error('Set FREELANCE_QUOTE_ENDPOINT to the HTTPS form receiver before publishing')"
+          node -e "if (!/^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID || '')) throw Error('Set GA4_MEASUREMENT_ID before publishing')"
           npm run build
 
       - name: Add .nojekyll

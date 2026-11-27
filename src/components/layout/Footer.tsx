@@ -4,6 +4,8 @@ import { siteHref, useLang } from '@/lib/i18n'
 import { personal } from '@/data/personal'
 import { site, resumes } from '@/data/site'
 import { LinkedInIcon } from '@/components/ui/LinkedInIcon'
+import { AnalyticsPreferences } from '@/components/ui/AnalyticsPreferences'
+import { trackResumeDownload } from '@/lib/analytics'
 
 export function Footer() {
   const { lang } = useLang()
@@ -17,6 +19,7 @@ export function Footer() {
             <span className="brand-dot" />
           </a>
           <p>© {new Date().getFullYear()}</p>
+          <AnalyticsPreferences />
         </div>
         <div className="footer-links">
           <a href={siteHref('/about/', lang)} lang="en">About me</a>
@@ -34,6 +37,7 @@ export function Footer() {
               <a
                 href={resume.href}
                 download
+                onClick={() => trackResumeDownload(resume.lang)}
                 aria-label={`${copy.cvDownload} — ${resume.label}`}
               >
                 {copy.cvDownload}

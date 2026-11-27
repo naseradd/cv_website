@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
+import { trackConfirmedQuote } from '@/lib/analytics'
 
 const endpoint = process.env.NEXT_PUBLIC_QUOTE_ENDPOINT || '/api/quote'
 const formSubmit = endpoint.startsWith('https://formsubmit.co/')
@@ -92,10 +93,12 @@ export function QuoteForm() {
       setStatus('done')
     } catch {
       setStatus('error')
+      return
     } finally {
       clearTimeout(timeout)
       sending.current = false
     }
+    trackConfirmedQuote()
   }
 
   if (status === 'done') {
