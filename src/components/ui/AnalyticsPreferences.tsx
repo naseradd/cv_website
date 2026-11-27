@@ -7,13 +7,13 @@ import { useLang } from '@/lib/i18n'
 const copy = {
   fr: {
     title: 'Mesure d’audience', settings: 'Préférences de confidentialité',
-    body: 'J’utilise les cookies de Google Analytics pour compter les visites, les téléchargements du CV et les demandes de soumission reçues, et pour connaître les sources de trafic et la région des visiteurs. Vous pouvez changer votre choix en bas de page.',
+    body: 'Avec votre accord, j’utilise les cookies de Google Analytics pour compter les visites, les téléchargements du CV et les demandes de soumission reçues. Je peux aussi voir comment les visiteurs trouvent mon site et de quelle région ils le consultent. Vous pouvez changer votre choix en bas de page.',
     accept: 'Accepter', decline: 'Refuser',
     granted: 'La mesure d’audience est activée.', denied: 'La mesure d’audience est désactivée.',
   },
   en: {
     title: 'Website analytics', settings: 'Privacy preferences',
-    body: 'I use Google Analytics cookies to count visits, résumé downloads and quote requests, and to see how visitors found my site and roughly where they’re visiting from. You can change your choice at the bottom of the page.',
+    body: 'With your permission, I use Google Analytics cookies to count visits, résumé downloads and quote requests. I can also see how visitors found my site and roughly where they’re visiting from. You can change your choice at the bottom of the page.',
     accept: 'Accept', decline: 'Decline',
     granted: 'Analytics are currently on.', denied: 'Analytics are currently off.',
   },
