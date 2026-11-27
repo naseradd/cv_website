@@ -4,9 +4,6 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Layers3,
-  FileInput,
-  FileOutput,
-  ChartNoAxesColumn,
   Sheet,
   Sparkles,
   Workflow,
@@ -16,7 +13,6 @@ import { personal } from '@/data/personal'
 import { freelanceCopy } from './copy'
 import { QuoteForm } from './QuoteForm'
 
-const excelIcons = [FileInput, FileOutput, ChartNoAxesColumn]
 const offerIcons = [Layers3, Workflow, Sparkles]
 
 export function Freelance() {
@@ -131,31 +127,11 @@ export function Freelance() {
           className="excel-brief"
           aria-labelledby="excel-title"
         >
-          <div>
-            <h2 id="excel-title">
-              <Sheet aria-hidden="true" />
-              <span>{c.excel.title}</span>
-            </h2>
-            <p>{c.excel.body}</p>
-            <a className="text-link" href="#quote">
-              {c.excel.cta}
-              <ArrowDownRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-          <ul>
-            {c.excel.features.map((feature, index) => {
-              const Icon = excelIcons[index]
-              return (
-                <li key={feature.title}>
-                  <h3>
-                    <Icon size={20} aria-hidden="true" />
-                    <span>{feature.title}</span>
-                  </h3>
-                  <p>{feature.text}</p>
-                </li>
-              )
-            })}
-          </ul>
+          <h2 id="excel-title">
+            <Sheet size={20} aria-hidden="true" />
+            <span>{c.excel.title}</span>
+          </h2>
+          <p>{c.excel.body}</p>
         </section>
         <section id="quote" className="quote" tabIndex={-1}>
           <div>

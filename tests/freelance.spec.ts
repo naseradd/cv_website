@@ -42,9 +42,17 @@ for (const width of [320, 375, 1440]) {
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
         .analyze()
       expect(audit.violations.map((v) => [v.id, v.nodes.map(n => n.target)])).toEqual([])
-      const excel = page.getByRole('region', { name: 'Votre équipe travaille déjà dans Excel ?' })
-      await expect(excel.getByRole('listitem')).toHaveCount(3)
-      await excel.getByRole('link', { name: 'Parler de mon fichier Excel' }).click()
+      const titles = page.locator('.offer-description h2')
+      await expect(titles).toHaveCount(3)
+      for (const title of await titles.all()) {
+        const icon = (await title.locator('svg').boundingBox())!
+        const text = (await title.locator('span').boundingBox())!
+        expect(icon.x + icon.width).toBeLessThan(text.x)
+        expect(Math.abs(icon.y + icon.height / 2 - text.y - text.height / 2)).toBeLessThan(1)
+      }
+      await expect(page.locator('#excel h2')).toContainText('Un logiciel sur mesure')
+      await expect(page.locator('#excel + #quote')).toBeAttached()
+      await cta.click()
       await expect(page.locator('#quote')).toBeFocused()
       // Intercept the receiver on arbitrary SITE_URL targets, including a published portfolio.
       const form = page.locator('form.quote-form')

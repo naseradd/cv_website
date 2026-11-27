@@ -14,7 +14,7 @@ const copy = {
     email: 'Votre courriel',
     need: 'Sur quoi aimeriez-vous que je travaille ?',
     example:
-      'Par exemple, nos livraisons sont dans un logiciel et nos factures dans Excel. On aimerait voir ce qui reste à facturer.',
+      'On suit les demandes dans Excel, mais il faut fouiller dans les courriels pour savoir qui les a approuvées.',
     send: 'Envoyer ma demande',
     sending: 'Envoi en cours…',
     done: 'Demande reçue',
@@ -26,7 +26,7 @@ const copy = {
     email: 'Your email',
     need: 'What would you like me to work on?',
     example:
-      'For example, we track deliveries in one system and invoices in Excel. We’d like to see what still needs to be billed.',
+      'We track requests in Excel, but we have to dig through email to see who approved them.',
     send: 'Send my request',
     sending: 'Sending…',
     done: 'Request received',
