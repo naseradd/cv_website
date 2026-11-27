@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import {
   ArrowDownRight,
   ArrowUpRight,
-  GitBranch,
+  BrainCircuit,
   Layers3,
   Workflow,
 } from 'lucide-react'
@@ -12,7 +12,7 @@ import { personal } from '@/data/personal'
 import { freelanceCopy } from './copy'
 import { QuoteForm } from './QuoteForm'
 
-const offerIcons = [Layers3, Workflow, GitBranch]
+const offerIcons = [Layers3, Workflow, BrainCircuit]
 
 export function Freelance() {
   const { lang } = useLang()
@@ -56,7 +56,7 @@ export function Freelance() {
               return (
                 <a key={pillar.id} href={'#' + pillar.id}>
                   <span className="offer-emblem">
-                    <Icon size={22} />
+                    <Icon size={22} aria-hidden="true" />
                   </span>
                   <span>
                     <strong>{pillar.title}</strong>
@@ -75,7 +75,7 @@ export function Freelance() {
               <section
                 key={pillar.id}
                 id={pillar.id}
-                className="offer-detail"
+                className={pillar.examples.length > 1 ? 'offer-detail offer-with-cases' : 'offer-detail'}
                 aria-labelledby={pillar.id + '-title'}
                 tabIndex={-1}
               >
@@ -84,14 +84,20 @@ export function Freelance() {
                   <h2 id={pillar.id + '-title'}>{pillar.title}</h2>
                   <p>{pillar.body}</p>
                 </div>
-                <article className="project-note">
-                  <h3>{pillar.exampleTitle}</h3>
-                  <p>{pillar.example}</p>
-                  <a className="text-link" href={siteHref(pillar.evidenceHref, lang)}>
-                    {pillar.evidenceLink}
-                    <ArrowUpRight size={15} />
-                  </a>
-                </article>
+                <div className="offer-cases">
+                  {pillar.examples.map((example) => (
+                    <article key={example.title} className="project-note">
+                      <h3>{example.title}</h3>
+                      <p>{example.text}</p>
+                      {'href' in example && example.href && (
+                        <a className="text-link" href={siteHref(example.href, lang)}>
+                          {example.link}
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      )}
+                    </article>
+                  ))}
+                </div>
               </section>
             )
           })}

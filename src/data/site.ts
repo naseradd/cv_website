@@ -102,7 +102,7 @@ export const site = {
         subtitle: 'Desktop application',
         challenge: 'Track transactions and budgets in a desktop application.',
         contribution:
-          'Design and development of imports, categorization and analysis views. Data is stored locally in SQLite.',
+          'I built the imports, spending categories and budget views. I use an AI assistant to explore the transactions stored locally in SQLite and review unusual spending.',
         result: 'In personal use.',
         tags: ['macOS', 'SQLite', 'Local storage'],
         visual: 'finance',
@@ -117,7 +117,7 @@ export const site = {
         contribution:
           'I built local networking, session synchronization and media playback. A separate MCP integration lets my assistant read and update tasks on the game’s release board.',
         result:
-          'In development. Testing focuses on synchronization and media playback.',
+          'I’m testing synchronization and media playback as I prepare the game for the App Store.',
         tags: ['iOS', 'macOS', 'Real-time', 'Native media'],
         visual: 'photos',
       },
@@ -275,7 +275,7 @@ export const site = {
         challenge:
           'Suivre ses transactions et ses budgets dans une application de bureau.',
         contribution:
-          'Conception et développement des imports, de la catégorisation et des vues d’analyse. Les données sont stockées localement dans SQLite.',
+          'J’ai développé les imports, les catégories de dépenses et les vues de budget. J’utilise un assistant IA pour analyser les transactions stockées en local dans SQLite et examiner les dépenses inhabituelles.',
         result: 'Utilisé à titre personnel.',
         tags: ['macOS', 'SQLite', 'Stockage local'],
         visual: 'finance',
@@ -290,7 +290,7 @@ export const site = {
         contribution:
           'J’ai développé le réseau local, la synchronisation des parties et la lecture des médias. Une intégration MCP distincte permet à mon assistant de consulter et de modifier les tâches du tableau de lancement du jeu.',
         result:
-          'En développement. Les tests portent sur la synchronisation et la lecture des médias.',
+          'Je teste la synchronisation et la lecture des médias en préparant la sortie du jeu sur l’App Store.',
         tags: ['iOS', 'macOS', 'Temps réel', 'Médias natifs'],
         visual: 'photos',
       },

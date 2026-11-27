@@ -146,6 +146,34 @@
 .quote .text-link:hover {
   text-decoration: underline;
 }
+.offer-with-cases {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+}
+.offer-with-cases .offer-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+}
+.offer-with-cases .project-note {
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 2px solid #674b79;
+}
+@media (min-width: 768px) {
+  .offer-with-cases .offer-description {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 6vw, 92px);
+    align-items: start;
+  }
+  .offer-with-cases .offer-description > svg {
+    grid-column: 1 / -1;
+  }
+  .offer-with-cases .offer-description p {
+    margin-top: 0;
+  }
+}
 .quote {
   border-top: 1px solid var(--line);
   padding: clamp(44px, 5.5vw, 82px) 0;
@@ -234,6 +262,7 @@
 @media (max-width: 767px) {
   .freelance-hero,
   .offer-detail,
+  .offer-with-cases .offer-cases,
   .quote {
     grid-template-columns: 1fr;
   }
