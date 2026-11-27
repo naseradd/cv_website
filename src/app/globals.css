@@ -217,28 +217,24 @@ h3 {
 .wordmark-rest {
   margin-left: -3px;
 }
-.desktop-links {
-  display: flex;
-  gap: 28px;
-}
-.desktop-links a {
-  font-size: 12px;
-  color: #aaa7b4;
-  padding-block: 14px;
+.nav-about {
   position: relative;
+  margin-inline-start: auto;
+  padding-block: 14px;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #c1b8ca;
 }
-.desktop-links a:hover,
-.desktop-links a[aria-current] {
+.nav-about:hover,
+.nav-about[aria-current] {
   color: var(--text);
 }
-.desktop-links a[aria-current]:after {
+.nav-about[aria-current]::after {
   content: '';
+  position: absolute;
+  inset: auto 0 5px;
   height: 2px;
   background: var(--accent);
-  position: absolute;
-  bottom: 4px;
-  left: 0;
-  right: 0;
 }
 .nav-controls {
   display: flex;
@@ -274,10 +270,6 @@ h3 {
 .cv-trigger:hover {
   background: #2b1a40;
   border-color: var(--accent);
-}
-.mobile-toggle,
-.mobile-links {
-  display: none;
 }
 /* Hero */
 .hero {
@@ -1662,9 +1654,6 @@ h3 {
   .nav-inner {
     padding-inline: 30px;
   }
-  .desktop-links {
-    gap: 19px;
-  }
   .hero-layout {
     grid-template-columns: 1.6fr 1fr;
     gap: 20px;
@@ -1703,32 +1692,6 @@ h3 {
   }
 }
 @media (max-width: 999px) {
-  .desktop-links {
-    display: none;
-  }
-  .mobile-toggle {
-    display: inline-flex;
-  }
-  .mobile-links:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-    padding: 12px 36px 22px;
-    background: #100d15;
-    border-top: 1px solid #32223f;
-    max-height: calc(100dvh - 76px);
-    overflow: auto;
-  }
-  .mobile-links > a {
-    display: flex;
-    justify-content: space-between;
-    padding: 14px 0;
-    border-bottom: 1px solid #28202f;
-    font-size: 15px;
-  }
-  .mobile-links > a > span {
-    color: #9e72c2;
-    font-size: 11px;
-  }
   .hero-bio {
     font-size: 13px;
   }
@@ -1903,13 +1866,6 @@ h3 {
     padding: 8px 10px;
     font-size: 11px;
     gap: 5px;
-  }
-  .mobile-toggle {
-    width: 34px;
-  }
-  .mobile-links:not([hidden]) {
-    padding-inline: 24px;
-    max-height: calc(100dvh - 66px);
   }
   .hero {
     padding-top: 66px;

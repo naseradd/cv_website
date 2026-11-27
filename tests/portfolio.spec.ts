@@ -24,6 +24,11 @@ for (const width of [375, 768, 1440]) {
         })
         .click()
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
+      const nav = page.getByRole('navigation', {
+        name: lang === 'fr' ? 'Navigation principale' : 'Main navigation',
+      })
+      await expect(nav.getByRole('link')).toHaveCount(2)
+      await expect(nav.getByRole('link', { name: 'About me', exact: true })).toHaveAttribute('aria-current', 'page')
       await expect(page.locator('.outlined-name')).toHaveText('NASER ADDIN')
       await expect(page.locator('.project-card')).toHaveCount(4)
       await expect(
@@ -90,18 +95,6 @@ for (const width of [375, 768, 1440]) {
           .analyze()
         expect(audit.violations).toEqual([])
       }
-    }
-    if (width < 1000) {
-      await page.getByRole('button', { name: 'Menu', exact: true }).click()
-      await page
-        .locator('#mobile-navigation')
-        .getByRole('link', { name: 'Réalisations' })
-        .click()
-      await expect(page.locator('#mobile-navigation')).toBeHidden()
-      await expect(page).toHaveURL(/#projects$/)
-      await page.getByRole('button', { name: 'Menu', exact: true }).click()
-      await page.keyboard.press('Escape')
-      await expect(page.locator('#mobile-navigation')).toBeHidden()
     }
     expect(errors).toEqual([])
   })

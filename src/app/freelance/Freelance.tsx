@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 import {
   ArrowDownRight,
   ArrowUpRight,
-  BrainCircuit,
   Layers3,
+  Sparkles,
   Workflow,
 } from 'lucide-react'
 import { siteHref, useLang } from '@/lib/i18n'
@@ -12,7 +12,7 @@ import { personal } from '@/data/personal'
 import { freelanceCopy } from './copy'
 import { QuoteForm } from './QuoteForm'
 
-const offerIcons = [Layers3, Workflow, BrainCircuit]
+const offerIcons = [Layers3, Workflow, Sparkles]
 
 export function Freelance() {
   const { lang } = useLang()

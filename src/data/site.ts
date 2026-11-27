@@ -13,9 +13,7 @@ export const resumes = [
 
 export const site = {
   en: {
-    nav: ['Expertise', 'Selected work', 'Experience', 'Contact'],
     skip: 'Skip to content',
-    menu: 'Menu',
     close: 'Close',
     availability: 'Open to freelance projects',
     location: 'Montréal · Working remotely',
@@ -179,9 +177,7 @@ export const site = {
     backTop: 'Back to top',
   },
   fr: {
-    nav: ['Expertises', 'Réalisations', 'Parcours', 'Contact'],
     skip: 'Aller au contenu',
-    menu: 'Menu',
     close: 'Fermer',
     availability: 'Disponible pour vos projets freelance',
     location: 'Montréal · À distance',

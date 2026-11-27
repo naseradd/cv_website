@@ -19,7 +19,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()}</p>
         </div>
         <div className="footer-links">
-          <a href={siteHref('/about/', lang)}>{lang === 'fr' ? 'À propos' : 'About me'}</a>
+          <a href={siteHref('/about/', lang)} lang="en">About me</a>
           <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
             <LinkedInIcon />
             LinkedIn
