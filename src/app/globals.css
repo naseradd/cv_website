@@ -217,19 +217,24 @@ h3 {
 .wordmark-rest {
   margin-left: -3px;
 }
-.nav-about {
-  position: relative;
+.nav-pages {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
   margin-inline-start: auto;
+}
+.nav-pages a {
+  position: relative;
   padding-block: 14px;
   white-space: nowrap;
   font-size: 14px;
   color: #c1b8ca;
 }
-.nav-about:hover,
-.nav-about[aria-current] {
+.nav-pages a:hover,
+.nav-pages a[aria-current] {
   color: var(--text);
 }
-.nav-about[aria-current]::after {
+.nav-pages a[aria-current]::after {
   content: '';
   position: absolute;
   inset: auto 0 5px;
@@ -2207,9 +2212,31 @@ h3 {
     padding-block: 28px;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 520px) {
   .wordmark-rest {
     display: none;
+  }
+  .nav-inner {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .nav-pages {
+    gap: 10px;
+  }
+  .nav-pages a {
+    font-size: 13px;
+  }
+  .nav-controls {
+    gap: 2px;
+  }
+}
+@media (max-width: 380px) {
+  .nav-pages a:first-child {
+    max-inline-size: 8ch;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.1;
+    padding-block: 8px;
   }
   .hero-topline .location-label {
     display: none;

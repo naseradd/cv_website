@@ -18,19 +18,18 @@ export function Navbar({ freelance = false }: { freelance?: boolean }) {
             className="wordmark"
             href={siteHref('/', lang)}
             aria-label={french ? 'Dany Naser Addin — Accueil' : 'Dany Naser Addin — Home'}
-            aria-current={freelance ? 'page' : undefined}
           >
             Dany<span className="wordmark-rest"> Naser Addin</span>
             <span className="brand-dot" />
           </a>
-          <a
-            className="nav-about"
-            href={siteHref('/about/', lang)}
-            aria-current={freelance ? undefined : 'page'}
-            lang="en"
-          >
-            About me
-          </a>
+          <div className="nav-pages">
+            <a href={siteHref('/', lang)} aria-current={freelance ? 'page' : undefined}>
+              {french ? 'Services freelance' : 'Freelance services'}
+            </a>
+            <a href={siteHref('/about/', lang)} aria-current={freelance ? undefined : 'page'} lang="en">
+              About me
+            </a>
+          </div>
           <div className="nav-controls">
             <div
               className="language-switch"

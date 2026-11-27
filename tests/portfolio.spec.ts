@@ -27,7 +27,10 @@ for (const width of [375, 768, 1440]) {
       const nav = page.getByRole('navigation', {
         name: lang === 'fr' ? 'Navigation principale' : 'Main navigation',
       })
-      await expect(nav.getByRole('link')).toHaveCount(2)
+      const services = nav.getByRole('link', { name: lang === 'fr' ? 'Services freelance' : 'Freelance services' })
+      await expect(services).toHaveAttribute('href', lang === 'fr' ? '/fr/' : '/?lang=en')
+      await expect(services).toBeInViewport({ ratio: 1 })
+      await expect(nav.locator('a[aria-current="page"]')).toHaveCount(1)
       await expect(nav.getByRole('link', { name: 'About me', exact: true })).toHaveAttribute('aria-current', 'page')
       await expect(page.locator('.outlined-name')).toHaveText('NASER ADDIN')
       await expect(page.locator('.project-card')).toHaveCount(4)
