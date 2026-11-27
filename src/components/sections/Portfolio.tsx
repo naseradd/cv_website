@@ -318,7 +318,7 @@ export function SelectedWork() {
       <SectionHeading label={copy.projectsLabel} title={copy.projectsTitle} />
       <div className="projects-grid">
         {copy.projects.map((project, index) => (
-          <article key={project.id} className="project-card">
+          <article id={'project-' + project.id} key={project.id} className="project-card">
             <ProjectVisual kind={project.visual} />
             <div className="project-body">
               <div className="project-category">

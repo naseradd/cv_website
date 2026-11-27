@@ -1,6 +1,6 @@
 # Dany Naser Addin — portfolio
 
-Vitrine freelance bilingue : développement logiciel, architecture et IA agentique.
+Vitrine freelance bilingue pour le renfort full-stack et architecture, les outils internes et l’intégration d’agents IA.
 Next.js / React, export statique, GitHub Pages sur **https://www.dany-naser.com**.
 
 ## Développement et validation
@@ -27,12 +27,12 @@ Pour contrôler une version publiée : `SITE_URL=https://www.dany-naser.com npm 
 - `src/data/personal.ts` : identité et liens de contact.
 - `src/app/globals.css` : styles responsive et effets, avec réduction du mouvement.
 
-L’accueil démarre en anglais. Sur la page freelance, `?lang=fr` et `?lang=en` priment sur la préférence enregistrée, puis sur la langue du navigateur. Le HTML sans JavaScript est en anglais. Le site
+Les pages `/fr/` et `/fr/about/` contiennent le HTML et les aperçus de partage français, même sans JavaScript. Le HTML de `/` et `/about/` est en anglais. Les anciens liens `?lang=fr` ouvrent la version française dans le navigateur. Le site
 reste utilisable si le stockage navigateur est désactivé. Les illustrations des projets
 sont schématiques : elles n’exposent aucune donnée financière ou interne réelle.
 Photo Dash est présenté comme un produit personnel en développement.
 
-La page `/freelance/` présente le suivi des demandes et des approbations, avec une démonstration. Le formulaire envoie le besoin et le courriel du prospect par POST. Les textes et la mise en page sont dans `src/app/freelance/`.
+L’accueil `/` présente les trois mandats et des réalisations de Dany. L’ancienne adresse `/freelance/` affiche aussi l’accueil. L’onglet `/about/` regroupe parcours, projets et CV. Les anciens liens vers les sections du portfolio restent utilisables. Le formulaire envoie le besoin et le courriel du prospect par POST. Les textes et la mise en page sont dans `src/app/freelance/`.
 
 ## Réception des demandes
 
@@ -62,9 +62,9 @@ par `public/CNAME` dans l’export ; aucun changement DNS n’est requis.
 `npm run deploy` redéclenche ce même workflow sur la version déjà poussée de `main`.
 Après publication, vérifier la page, les deux URL `/cv/*.pdf` et `/og.png`.
 
-La carte sociale est générée depuis `scripts/social-card.svg` et publiée sous `public/og.png`.
+Les cartes sociales anglaise et française sont générées depuis `scripts/social-card.svg` et `scripts/social-card-fr.svg` et publiées sous `public/og.png` et `public/og-fr.png`.
 Régénération avec Sharp fourni par l’installation Next.js :
 
 ```sh
-node -e "require('sharp')('scripts/social-card.svg').png().toFile('public/og.png')"
+node -e "for (const suffix of ['', '-fr']) require('sharp')('scripts/social-card' + suffix + '.svg').png().toFile('public/og' + suffix + '.png')"
 ```

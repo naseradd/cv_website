@@ -1,12 +1,11 @@
 import type { MetadataRoute } from 'next'
+import { personal } from '@/data/personal'
+
 export const dynamic = 'force-static'
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://www.dany-naser.com/',
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    { url: 'https://www.dany-naser.com/freelance/', changeFrequency: 'monthly', priority: 0.9 },
-  ]
+  return ['/', '/fr/', '/about/', '/fr/about/'].map(path => ({
+    url: personal.website + path,
+    changeFrequency: 'monthly',
+    priority: path.includes('about') ? 0.9 : 1,
+  }))
 }

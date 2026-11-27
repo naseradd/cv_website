@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { useLang } from '@/lib/i18n'
+import { siteHref, useLang } from '@/lib/i18n'
 import { site } from '@/data/site'
 import { ResumeButton } from '@/components/ui/Resume'
 
@@ -11,6 +11,17 @@ export function Navbar({ freelance = false }: { freelance?: boolean }) {
   const copy = site[lang]
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
+  const links = [
+    { href: siteHref('/', lang), label: 'Services', current: freelance },
+    {
+      href: siteHref('/about/', lang),
+      label: lang === 'fr' ? 'À propos' : 'About me',
+      current: !freelance,
+    },
+    ...(freelance
+      ? [{ href: '#quote', label: lang === 'fr' ? 'Soumission' : 'Get a quote', current: false }]
+      : anchors.map((href, i) => ({ href, label: copy.nav[i], current: false }))),
+  ]
   const menuButton = useRef<HTMLButtonElement>(null)
   const nav = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -64,21 +75,24 @@ export function Navbar({ freelance = false }: { freelance?: boolean }) {
         }}
       >
         <div className="nav-inner">
-          <a href={freelance ? '/' : '#hero'} className="wordmark" onClick={() => setOpen(false)}>
+          <a
+            href={siteHref('/', lang)}
+            className="wordmark"
+            onClick={() => setOpen(false)}
+          >
             Dany<span className="wordmark-rest"> Naser Addin</span>
             <span className="brand-dot" />
           </a>
           <div className="desktop-links">
-            {anchors.map((href, i) => (
+            {links.map(({ href, label, current }) => (
               <a
                 key={href}
-                href={freelance ? '/' + href : href}
-                aria-current={active === href ? 'location' : undefined}
+                href={href}
+                aria-current={current ? 'page' : active === href ? 'location' : undefined}
               >
-                {copy.nav[i]}
+                {label}
               </a>
             ))}
-            <a href="/freelance/" aria-current={freelance ? 'page' : undefined}>Freelance</a>
           </div>
           <div className="nav-controls">
             <div
@@ -111,13 +125,16 @@ export function Navbar({ freelance = false }: { freelance?: boolean }) {
           </div>
         </div>
         <div className="mobile-links" id="mobile-navigation" hidden={!open}>
-          {anchors.map((href, i) => (
-            <a key={href} href={freelance ? '/' + href : href} onClick={() => setOpen(false)}>
-              {copy.nav[i]}
-              <span>0{i + 1}</span>
+          {links.map(({ href, label, current }) => (
+            <a
+              key={href}
+              href={href}
+              aria-current={current ? 'page' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
             </a>
           ))}
-          <a href="/freelance/" aria-current={freelance ? 'page' : undefined} onClick={() => setOpen(false)}>Freelance</a>
         </div>
       </nav>
     </>

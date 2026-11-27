@@ -8,9 +8,9 @@ const endpoint = process.env.NEXT_PUBLIC_QUOTE_ENDPOINT || '/api/quote'
 const copy = {
   fr: {
     email: 'Votre courriel',
-    need: 'Quelle tâche ralentit votre équipe ?',
+    need: 'Sur quoi aimeriez-vous que je travaille ?',
     example:
-      'Ex. Je reçois les demandes d’achat par courriel. Quand deux responsables doivent donner leur accord, je dois les relancer un par un.',
+      'Par exemple, notre équipe prépare une migration et cherche du renfort pour adapter son API.',
     send: 'Envoyer ma demande',
     sending: 'Envoi en cours…',
     done: 'Demande reçue',
@@ -20,9 +20,9 @@ const copy = {
   },
   en: {
     email: 'Your email',
-    need: 'What slows your team down?',
+    need: 'What would you like me to work on?',
     example:
-      'E.g. We get purchase requests by email. When two managers need to approve one, I end up chasing both of them.',
+      'For example, we’re planning a migration and need another developer to help update our API.',
     send: 'Send my request',
     sending: 'Sending…',
     done: 'Request received',

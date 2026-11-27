@@ -10,7 +10,7 @@ import Image from 'next/image'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { personal } from '@/data/personal'
 import { site } from '@/data/site'
-import { useLang } from '@/lib/i18n'
+import { siteHref, useLang } from '@/lib/i18n'
 
 export function Hero() {
   const { lang } = useLang()
@@ -106,7 +106,7 @@ export function Hero() {
             <p className="hero-subtitle">{copy.heroSubtitle}</p>
             <p className="hero-bio">{copy.heroBio}</p>
             <div className="hero-actions">
-              <a className="button-primary" href="/freelance/">
+              <a className="button-primary" href={siteHref('/', lang)}>
                 {lang === 'fr' ? 'Mes services freelance' : 'Freelance services'}
                 <ArrowUpRight size={18} />
               </a>

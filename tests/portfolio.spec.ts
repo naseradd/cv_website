@@ -12,7 +12,7 @@ for (const width of [375, 768, 1440]) {
         errors.push(`${response.status()} ${response.url()}`)
     })
     await page.setViewportSize({ width, height: 950 })
-    await page.goto('/')
+    await page.goto('/about/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
       'Dany Naser Addin',
     )
@@ -111,7 +111,7 @@ test('CV dialog keyboard behavior, downloads and published asset integrity', asy
   page,
   request,
 }) => {
-  await page.goto('/')
+  await page.goto('/about/')
   const trigger = page.getByRole('button', { name: 'CV', exact: true })
   await trigger.focus()
   await page.keyboard.press('Enter')
@@ -158,7 +158,7 @@ test('Language persistence, reduced motion and unavailable storage', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/about/')
   await page.getByRole('button', { name: 'Français', exact: true }).click()
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
@@ -190,7 +190,7 @@ test('Essential content and CV links remain available without JavaScript', async
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
-  await page.goto(process.env.SITE_URL || 'http://127.0.0.1:4173')
+  await page.goto('/about/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
     'Dany Naser Addin',
   )

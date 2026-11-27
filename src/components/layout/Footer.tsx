@@ -1,6 +1,6 @@
 'use client'
 import { ArrowUpRight, ArrowUp } from 'lucide-react'
-import { useLang } from '@/lib/i18n'
+import { siteHref, useLang } from '@/lib/i18n'
 import { personal } from '@/data/personal'
 import { site, resumes } from '@/data/site'
 import { LinkedInIcon } from '@/components/ui/LinkedInIcon'
@@ -12,13 +12,14 @@ export function Footer() {
     <footer className="site-footer">
       <div className="shell footer-inner">
         <div>
-          <a className="wordmark" href="/">
+          <a className="wordmark" href={siteHref('/', lang)}>
             Dany Naser Addin
             <span className="brand-dot" />
           </a>
           <p>© {new Date().getFullYear()}</p>
         </div>
         <div className="footer-links">
+          <a href={siteHref('/about/', lang)}>{lang === 'fr' ? 'À propos' : 'About me'}</a>
           <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
             <LinkedInIcon />
             LinkedIn

@@ -67,7 +67,7 @@ class Preview(SimpleHTTPRequestHandler):
             body = (f'<!doctype html><html lang="{language}"><meta charset="utf-8">'
                     f'<meta name="viewport" content="width=device-width,initial-scale=1">'
                     f'<title>{title}</title><main><h1>{title}</h1>'
-                    f'<a href="/freelance/?lang={language}">{link}</a></main></html>').encode()
+                    f'<a href="/?lang={language}">{link}</a></main></html>').encode()
         self.send_response(201)
         self.send_header('Content-Type', content_type)
         self.send_header('Cache-Control', 'no-store')
@@ -123,7 +123,7 @@ def main():
             finally:
                 server.shutdown()
             raise SystemExit(result.returncode)
-        print(f'http://127.0.0.1:{server.server_port}/freelance/ | {inbox}', flush=True)
+        print(f'http://127.0.0.1:{server.server_port}/ | {inbox}', flush=True)
         server.serve_forever()
 
 

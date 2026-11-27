@@ -4,6 +4,9 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { ReactNode } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { flushSync } from 'react-dom'
+import { pageInfo } from './site-pages'
+import { personal } from '@/data/personal'
+export { siteHref } from './site-pages'
 
 export type Lang = 'en' | 'fr'
 
@@ -208,18 +211,18 @@ type DocumentWithTransition = Document & {
   startViewTransition?: (cb: () => void) => { finished: Promise<void> }
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en')
+export function I18nProvider({ children, initialLang }: { children: ReactNode, initialLang: Lang }) {
+  const [lang, setLangState] = useState<Lang>(initialLang)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    const freelance = /^\/freelance\/?$/.test(window.location.pathname)
-    if (freelance) {
-      const explicit = new URLSearchParams(window.location.search).get('lang')
-      if (explicit === 'en' || explicit === 'fr') {
-        setLangState(explicit)
-        return
-      }
+    setReady(true)
+    const explicit = new URLSearchParams(window.location.search).get('lang')
+    if (explicit === 'en' || explicit === 'fr') {
+      setLangState(explicit)
+      return
     }
+    if (initialLang === 'fr') return
     try {
       const saved = localStorage.getItem('portfolio-language')
       if (saved === 'en' || saved === 'fr') {
@@ -229,18 +232,40 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     } catch {
       /* Browser preferences still work when storage is unavailable. */
     }
-    if (freelance) {
-      const preferred = navigator.languages.find(value => /^(fr|en)(-|$)/i.test(value))
-      setLangState(preferred?.toLowerCase().startsWith('fr') ? 'fr' : 'en')
-    }
-  }, [])
+    const preferred = navigator.languages.find(value => /^(fr|en)(-|$)/i.test(value))
+    setLangState(preferred?.toLowerCase().startsWith('fr') ? 'fr' : 'en')
+  }, [initialLang])
 
-  // Sync <html lang> with current language for screen readers + SEO
+  // Language switches stay on the current document so an unfinished quote survives.
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang
+    if (!ready) return
+    const url = new URL(window.location.href)
+    const about = /\/about\/?$/.test(url.pathname)
+    const info = pageInfo(lang, about ? 'about' : 'home')
+    url.pathname = info.canonical
+    if (lang === 'fr') url.searchParams.delete('lang')
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+
+    document.documentElement.lang = lang
+    document.title = info.title
+    const absolute = (path: string) => new URL(path, personal.website).href
+    const values = {
+      'meta[name="description"]': info.description,
+      'meta[property="og:title"]': info.title,
+      'meta[property="og:description"]': info.description,
+      'meta[property="og:url"]': absolute(info.canonical),
+      'meta[property="og:locale"]': info.locale,
+      'meta[property="og:locale:alternate"]': info.alternateLocale,
+      'meta[property="og:image"]': absolute(info.image),
+      'meta[name="twitter:title"]': info.title,
+      'meta[name="twitter:description"]': info.description,
+      'meta[name="twitter:image"]': absolute(info.image),
     }
-  }, [lang])
+    for (const [selector, content] of Object.entries(values)) {
+      document.querySelector(selector)?.setAttribute('content', content)
+    }
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', absolute(info.canonical))
+  }, [lang, ready])
 
   // Wrap setLang in startViewTransition when supported — text crossfades on switch.
   const setLang = (next: Lang) => {
@@ -253,11 +278,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     } catch {
       /* Session-only choice when storage is unavailable. */
     }
-    if (/^\/freelance\/?$/.test(window.location.pathname)) {
-      const url = new URL(window.location.href)
-      url.searchParams.set('lang', next)
-      window.history.replaceState(window.history.state, '', url)
-    }
+    const url = new URL(window.location.href)
+    url.searchParams.set('lang', next)
+    window.history.replaceState(window.history.state, '', url)
     const doc = document as DocumentWithTransition
     if (
       doc.startViewTransition &&

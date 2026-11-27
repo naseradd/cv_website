@@ -22,7 +22,7 @@ export const site = {
     heroRole: 'Engineering Team Lead',
     heroSubtitle: 'Web applications, business tools and distributed systems',
     heroBio:
-      'At Ubisoft Montréal, I lead the team behind Rainbow Six Siege’s internal monetization tools and own their roadmap. In my freelance work, I build tools for teams that still run part of their operations by hand.',
+      'At Ubisoft Montréal, I lead the team behind Rainbow Six Siege’s internal monetization tools and own their roadmap.',
     cta: 'Let’s talk about your project',
     workCta: 'View my projects',
     proof: [
@@ -115,7 +115,7 @@ export const site = {
         challenge:
           'Play a photo and video game together on iPhone, with a Mac as the display.',
         contribution:
-          'Development of local networking, session synchronization and media playback on the devices.',
+          'I built local networking, session synchronization and media playback. A separate MCP integration lets my assistant read and update tasks on the game’s release board.',
         result:
           'In development. Testing focuses on synchronization and media playback.',
         tags: ['iOS', 'macOS', 'Real-time', 'Native media'],
@@ -188,7 +188,7 @@ export const site = {
     heroRole: 'Engineering Team Lead',
     heroSubtitle: 'Applications web, outils métier et systèmes distribués',
     heroBio:
-      'Chez Ubisoft Montréal, je dirige l’équipe qui développe les outils internes de monétisation de Rainbow Six Siege et j’en définis la feuille de route. En freelance, je crée des outils pour les équipes qui gèrent encore une partie de leurs opérations à la main.',
+      'Chez Ubisoft Montréal, je dirige l’équipe qui développe les outils internes de monétisation de Rainbow Six Siege et j’en définis la feuille de route.',
     cta: 'Parlons de votre projet',
     workCta: 'Voir mes réalisations',
     proof: [
@@ -288,7 +288,7 @@ export const site = {
         challenge:
           'Jouer à plusieurs autour de photos et de vidéos, sur iPhone avec un écran Mac.',
         contribution:
-          'Développement du réseau local, de la synchronisation des sessions et de la lecture des médias sur les appareils.',
+          'J’ai développé le réseau local, la synchronisation des parties et la lecture des médias. Une intégration MCP distincte permet à mon assistant de consulter et de modifier les tâches du tableau de lancement du jeu.',
         result:
           'En développement. Les tests portent sur la synchronisation et la lecture des médias.',
         tags: ['iOS', 'macOS', 'Temps réel', 'Médias natifs'],

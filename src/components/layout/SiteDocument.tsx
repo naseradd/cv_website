@@ -1,4 +1,5 @@
-import './globals.css'
+import '@/app/globals.css'
+import { pageInfo, type SiteLanguage } from '@/lib/site-pages'
 import type { Metadata } from 'next'
 import { DM_Sans, Space_Grotesk } from 'next/font/google'
 import { I18nProvider } from '@/lib/i18n'
@@ -16,42 +17,22 @@ const body = Space_Grotesk({
   display: 'swap',
   variable: '--font-body',
 })
-const title = 'Dany Naser Addin — Engineering Team Lead'
-const description =
-  'Engineering Team Lead at Ubisoft and freelance software developer in Montréal. Web applications, business tools and AI integrations. Available in French and English.'
-
-export const metadata: Metadata = {
-  metadataBase: new URL(personal.website),
-  title,
-  description,
-  authors: [{ name: personal.name, url: personal.website }],
-  creator: personal.name,
-  alternates: { canonical: '/' },
-  robots: { index: true, follow: true },
-  icons: { icon: '/favicon.png' },
-  openGraph: {
-    title,
-    description,
-    url: personal.website,
-    siteName: personal.name,
-    type: 'website',
-    locale: 'en_CA',
-    alternateLocale: ['fr_CA'],
-    images: [
-      {
-        url: '/og.png',
-        width: 1200,
-        height: 630,
-        alt: 'Dany Naser Addin — Software engineering & agentic AI',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-    images: ['/og.png'],
-  },
+export function siteMetadata(lang: SiteLanguage, page: 'home' | 'about'): Metadata {
+  const info = pageInfo(lang, page)
+  return {
+    metadataBase: new URL(personal.website),
+    title: info.title, description: info.description,
+    authors: [{ name: personal.name, url: personal.website }],
+    creator: personal.name,
+    alternates: { canonical: info.canonical, languages: info.languages },
+    icons: { icon: '/favicon.png' },
+    openGraph: {
+      title: info.title, description: info.description, url: info.canonical,
+      siteName: personal.name, type: 'website',
+      locale: info.locale, alternateLocale: [info.alternateLocale], images: [info.image],
+    },
+    twitter: { card: 'summary_large_image', title: info.title, description: info.description, images: [info.image] },
+  }
 }
 
 const personJsonLd = {
@@ -82,19 +63,20 @@ const personJsonLd = {
   },
 }
 
-export default function RootLayout({
-  children,
+export function SiteDocument({
+  children, lang,
 }: {
   children: React.ReactNode
+  lang: SiteLanguage
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang={lang} className={`${display.variable} ${body.variable}`}>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <I18nProvider>{children}</I18nProvider>
+        <I18nProvider initialLang={lang}>{children}</I18nProvider>
       </body>
     </html>
   )

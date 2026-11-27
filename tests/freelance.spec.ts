@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync, readdirSync } from 'node:fs'
 
-for (const width of [375, 1440]) {
+for (const width of [320, 375, 1440]) {
   test(
-    'freelance demo, quote and accessibility at ' + width,
+    'homepage services, quote and accessibility at ' + width,
     async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.setViewportSize({ width, height: 812 })
-      await page.goto('/freelance/?lang=fr')
-      await expect(page.locator('h1')).toContainText('suivre vos approbations')
+      await page.goto('/?lang=fr')
+      await expect(page.locator('h1')).toContainText('Développeur indépendant')
       const cta = page.getByRole('link', { name: 'Demander une soumission' })
       await expect(cta).toBeInViewport({ ratio: 1 })
       expect(
@@ -21,15 +21,12 @@ for (const width of [375, 1440]) {
         path: 'test-results/freelance-' + width + '.png',
         fullPage: true,
       })
-      await page.getByRole('button', { name: 'Approuver la demande' }).click()
-      await expect(page.locator('.ticket-next')).toContainText(
-        'passer la commande',
-      )
-      await page.getByRole('button', { name: 'Recommencer' }).click()
-      await expect(
-        page.locator('.request-route [aria-current=step]'),
-      ).toHaveText('Validation')
-
+      const offers = page.getByRole('navigation', { name: 'Mes services' })
+      await expect(offers.getByRole('link')).toHaveCount(3)
+      await offers.getByRole('link', { name: /Agents IA/ }).click()
+      await expect(page).toHaveURL(/#ai$/)
+      await expect(page.locator('#ai')).toBeFocused()
+      await expect(page.locator('#ai')).toContainText('jeu sur iPhone et Mac')
       const audit = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
         .analyze()
@@ -76,7 +73,7 @@ test('French deep link and language preference', async ({ browser }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
   await page.getByRole('button', { name: 'English', exact: true }).click()
   await expect(page).toHaveURL(/lang=en/)
-  await page.goto('/freelance/?lang=fr')
+  await page.goto('/?lang=fr')
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
   await page.close()
 })
@@ -92,7 +89,7 @@ test('native POST reaches the isolated inbox with JavaScript disabled', async ({
     javaScriptEnabled: false,
     reducedMotion: 'reduce',
   })
-  await page.goto('/freelance/')
+  await page.goto('/')
   const email = 'test@example.invalid'
   const message = 'Test de remise ' + Date.now()
   const form = page.locator('form.quote-form')
@@ -113,5 +110,40 @@ test('native POST reaches the isolated inbox with JavaScript disabled', async ({
       (mail) => mail.includes(message) && mail.includes('Reply-To: ' + email),
     ),
   ).toBe(true)
+  await page.close()
+})
+
+
+test('portfolio evidence, returning home and old shared links', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/freelance/?lang=fr')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+  for (const id of ['engineering', 'tools', 'ai']) {
+    const evidence = page.locator('#' + id + ' article a')
+    const destination = await evidence.getAttribute('href')
+    await evidence.click()
+    await expect(page).toHaveURL(new URL(destination!, page.url()).href)
+    await expect(page.locator(new URL(page.url()).hash)).toBeInViewport()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    await page.getByRole('navigation').getByRole('link', { name: 'Services', exact: true }).click()
+    await expect(page.locator('h1')).toContainText('Développeur indépendant')
+  }
+  await page.goto('/?lang=fr#experience')
+  await expect(page).toHaveURL(/\/fr\/about\/#experience$/)
+  await page.goto('/freelance/?lang=fr#demo')
+  await expect(page).toHaveURL(/#tools$/)
+})
+
+
+test('French share links serve French content and metadata without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  for (const path of ['/fr/', '/fr/about/']) {
+    await page.goto(path)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+    await expect(page).toHaveTitle(/Développeur indépendant|À propos/)
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'fr_CA')
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-fr.png$/)
+    await expect(page.locator('h1')).toContainText(path.includes('about') ? 'Dany' : 'Développeur')
+  }
   await page.close()
 })
