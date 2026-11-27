@@ -64,9 +64,11 @@
   margin: 14px 0 6px;
 }
 .offer-index a {
+  --index-size: clamp(19px, 1.55vw, 25px);
+  --icon-box: 32px;
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: center;
+  align-items: start;
   gap: 16px;
   padding: 17px 8px 17px 0;
   border-bottom: 1px solid #433848;
@@ -82,8 +84,9 @@
   display: grid;
   place-items: center;
   color: #d4b8ff;
-  width: 40px;
-  height: 40px;
+  width: var(--icon-box);
+  height: var(--icon-box);
+  margin-top: calc((var(--index-size) * 1.15 - var(--icon-box)) / 2);
   border: 1px solid #594862;
   border-radius: 9px;
   background: #221b2a;
@@ -91,7 +94,7 @@
 .offer-index strong {
   display: block;
   font:
-    700 clamp(19px, 1.55vw, 25px)/1.15 var(--font-display),
+    700 var(--index-size)/1.15 var(--font-display),
     sans-serif;
   letter-spacing: -0.03em;
 }
@@ -103,6 +106,7 @@
   margin-top: 5px;
 }
 .offer-index a > svg {
+  margin-top: calc((var(--index-size) * 1.15 - 18px) / 2);
   color: #d4b8ff;
 }
 
@@ -114,9 +118,21 @@
   padding: clamp(34px, 4.3vw, 64px) 0;
   border-top: 1px solid #473a51;
 }
-.offer-description > svg {
+.offer-description h2,
+.excel-brief h2,
+.excel-brief h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.32em;
+}
+.offer-description h2 svg,
+.excel-brief h2 svg,
+.excel-brief h3 svg {
+  flex: none;
+  width: 0.68em;
+  height: 0.68em;
+  margin-top: calc((1lh - 0.68em) / 2);
   color: var(--lavender);
-  margin-bottom: 12px;
 }
 .offer-description h2,
 .quote h2 {
@@ -166,9 +182,6 @@
     grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
     column-gap: clamp(24px, 6vw, 92px);
     align-items: start;
-  }
-  .offer-with-cases .offer-description > svg {
-    grid-column: 1 / -1;
   }
   .offer-with-cases .offer-description p {
     margin-top: 0;
@@ -289,10 +302,7 @@
   .offer-index small {
     font-size: 13px;
   }
-  .offer-emblem {
-    width: 32px;
-    height: 32px;
-  }
+
   .offer-emblem svg {
     width: 18px;
   }
@@ -302,5 +312,62 @@
   }
   .quote > div > p {
     margin: 16px 0;
+  }
+}
+
+.excel-brief {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 72px);
+  padding: clamp(22px, 3.5vw, 54px);
+  margin: 10px 0 clamp(32px, 4vw, 60px);
+  border: 1px solid #604c70;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 0% 0%, #35233e, transparent 65%), #19151e;
+}
+.excel-brief h2 {
+  font-size: clamp(32px, 3.2vw, 49px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.excel-brief p {
+  margin-top: 12px;
+  color: var(--quiet);
+}
+.excel-brief .text-link {
+  margin-top: 16px;
+}
+.excel-brief ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.excel-brief li {
+  padding: 13px 0;
+  border-top: 1px solid #4b3d52;
+}
+.excel-brief li:last-child {
+  border-bottom: 1px solid #4b3d52;
+}
+.excel-brief h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  gap: 10px;
+}
+.excel-brief h3 svg {
+  width: 18px;
+  height: 18px;
+  margin-top: calc((1lh - 18px) / 2);
+}
+.excel-brief li p {
+  margin: 4px 0 0 28px;
+  font-size: 14px;
+}
+@media (max-width: 767px) {
+  .excel-brief {
+    grid-template-columns: 1fr;
   }
 }

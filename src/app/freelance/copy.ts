@@ -3,7 +3,7 @@ export const freelanceCopy = {
     role: 'Dany Naser Addin',
     title: 'Développeur indépendant',
     accent: 'à Montréal.',
-    intro: 'Je peux rejoindre votre équipe pour développer une fonctionnalité, remplacer un suivi par tableur ou connecter un agent IA aux logiciels que vous utilisez déjà.',
+    intro: 'Je peux rejoindre votre équipe pour développer une fonctionnalité, automatiser un suivi dans Excel ou connecter un agent IA aux logiciels que vous utilisez déjà.',
     cta: 'Demander une soumission',
     indexLabel: 'Mes services',
     pillars: [
@@ -56,6 +56,16 @@ export const freelanceCopy = {
         ],
       },
     ],
+    excel: {
+      title: 'Votre équipe travaille déjà dans Excel ?',
+      body: 'Si vous devez ouvrir trois fichiers pour savoir ce qui reste à facturer, je peux vous créer un logiciel de gestion qui suit vos commandes de la saisie à la facture.',
+      features: [
+        { title: 'Reprendre vos fichiers', text: 'L’outil peut importer vos classeurs ou se connecter à votre fichier Excel partagé. Votre équipe retrouve les commandes déjà saisies.' },
+        { title: 'Générer vos rapports Excel', text: 'La comptabilité récupère un fichier avec ses colonnes habituelles, dans le bon ordre.' },
+        { title: 'Voir ce qui reste à facturer', text: 'Le tableau de bord affiche le nombre de commandes livrées qui restent à facturer et le montant total à facturer.' },
+      ],
+      cta: 'Parler de mon fichier Excel',
+    },
     quote: 'Demander une soumission',
     desc: 'Je vous répondrai par courriel pour préciser le mandat avant de préparer une soumission.',
     direct: 'Ou par courriel',
@@ -64,7 +74,7 @@ export const freelanceCopy = {
     role: 'Dany Naser Addin',
     title: 'Independent developer',
     accent: 'in Montréal.',
-    intro: 'I can join your team to ship a feature, replace a spreadsheet you’ve outgrown, or connect an AI agent to the software you already use.',
+    intro: 'I can join your team to ship a feature, automate a task you track in Excel, or connect an AI agent to the software you already use.',
     cta: 'Request a quote',
     indexLabel: 'Services',
     pillars: [
@@ -117,6 +127,16 @@ export const freelanceCopy = {
         ],
       },
     ],
+    excel: {
+      title: 'Does your team already work in Excel?',
+      body: 'If it takes three spreadsheets to work out what still needs an invoice, I can build a tool that tracks your orders from the first entry through to billing.',
+      features: [
+        { title: 'Bring in your spreadsheets', text: 'The tool can import your workbooks or connect to a shared Excel file. Your team can keep working with the orders it has already entered.' },
+        { title: 'Generate Excel reports', text: 'Accounting gets a file with the usual columns in the order they need.' },
+        { title: 'See what’s left to bill', text: 'The dashboard shows how many delivered orders still need an invoice and the total left to bill.' },
+      ],
+      cta: 'Discuss my spreadsheet',
+    },
     quote: 'Request a quote',
     desc: 'I’ll email you to discuss the work before I send a quote.',
     direct: 'Or email me',

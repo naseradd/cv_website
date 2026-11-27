@@ -42,16 +42,23 @@ for (const width of [320, 375, 1440]) {
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
         .analyze()
       expect(audit.violations.map((v) => [v.id, v.nodes.map(n => n.target)])).toEqual([])
-      await cta.click()
+      const excel = page.getByRole('region', { name: 'Votre équipe travaille déjà dans Excel ?' })
+      await expect(excel.getByRole('listitem')).toHaveCount(3)
+      await excel.getByRole('link', { name: 'Parler de mon fichier Excel' }).click()
+      await expect(page.locator('#quote')).toBeFocused()
       // Intercept the receiver on arbitrary SITE_URL targets, including a published portfolio.
       const form = page.locator('form.quote-form')
-      const endpoint = await form.evaluate(
-        (element: HTMLFormElement) => element.action,
-      )
+      const action = await form.evaluate((element: HTMLFormElement) => element.action)
+      const external = action.startsWith('https://formsubmit.co/')
+      const endpoint = external
+        ? action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/')
+        : action
       const email = 'review@example.test'
       const message = 'Les responsables approuvent les achats par courriel.'
       await page.route(endpoint, (route) =>
-        route.fulfill({ status: 503, json: { ok: false } }),
+        route.fulfill(external
+          ? { status: 200, json: { success: 'false', message: 'Activation required' } }
+          : { status: 503, json: { ok: false } }),
       )
       await form.getByRole('button').click()
       expect(
@@ -69,7 +76,7 @@ for (const width of [320, 375, 1440]) {
         const fields = new URLSearchParams(route.request().postData() || '')
         expect(fields.get('message')).toBe(message)
         expect(fields.get('email')).toBe(email)
-        await route.fulfill({ status: 200, json: { ok: true } })
+        await route.fulfill({ status: 200, json: external ? { success: 'true' } : { ok: true } })
       })
       await form.getByRole('button').click()
       await expect(page.getByRole('status')).toContainText('Demande reçue')
@@ -104,7 +111,17 @@ test('native POST reaches the isolated inbox with JavaScript disabled', async ({
   const email = 'test@example.invalid'
   const message = 'Test de remise ' + Date.now()
   const form = page.locator('form.quote-form')
-  await expect(form).toHaveAttribute('action', '/api/quote')
+  const nativeAction = await form.getAttribute('action')
+  if (nativeAction !== '/api/quote') {
+    // Exercise the native POST without delivering automated test data to a real inbox.
+    await page.route(nativeAction!, async route => {
+      const response = await page.request.post('/api/quote', {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'text/html' },
+        data: route.request().postData()!,
+      })
+      await route.fulfill({ response })
+    })
+  }
   await form.locator('[name=email]').fill(email)
   await form.locator('textarea').fill(message)
   await form.getByRole('button').focus()

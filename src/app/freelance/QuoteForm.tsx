@@ -5,12 +5,16 @@ import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
 
 const endpoint = process.env.NEXT_PUBLIC_QUOTE_ENDPOINT || '/api/quote'
+const formSubmit = endpoint.startsWith('https://formsubmit.co/')
+const submissionEndpoint = formSubmit
+  ? endpoint.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/')
+  : endpoint
 const copy = {
   fr: {
     email: 'Votre courriel',
     need: 'Sur quoi aimeriez-vous que je travaille ?',
     example:
-      'Par exemple, notre équipe prépare une migration et cherche du renfort pour adapter son API.',
+      'Par exemple, nos livraisons sont dans un logiciel et nos factures dans Excel. On aimerait voir ce qui reste à facturer.',
     send: 'Envoyer ma demande',
     sending: 'Envoi en cours…',
     done: 'Demande reçue',
@@ -22,7 +26,7 @@ const copy = {
     email: 'Your email',
     need: 'What would you like me to work on?',
     example:
-      'For example, we’re planning a migration and need another developer to help update our API.',
+      'For example, we track deliveries in one system and invoices in Excel. We’d like to see what still needs to be billed.',
     send: 'Send my request',
     sending: 'Sending…',
     done: 'Request received',
@@ -66,9 +70,10 @@ export function QuoteForm() {
     sending.current = true
     setStatus('sending')
     const controller = new AbortController()
-    const timeout = window.setTimeout(() => controller.abort(), 20000)
+    // The mail relay can deliver the email before acknowledging the POST.
+    const timeout = window.setTimeout(() => controller.abort(), formSubmit ? 120_000 : 20_000)
     try {
-      const response = await fetch(form.action, {
+      const response = await fetch(submissionEndpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: fields,
@@ -77,10 +82,11 @@ export function QuoteForm() {
       })
       if (!response.ok) throw new Error('Request not accepted')
       const result = await response.json()
-      if (
-        result?.ok !== true &&
-        !(typeof result?.next === 'string' && !result.errors)
-      ) {
+      // FormSubmit also returns HTTP 200 while recipient activation is pending.
+      const accepted = formSubmit
+        ? result?.success === true || result?.success === 'true'
+        : result?.ok === true || (typeof result?.next === 'string' && !result.errors)
+      if (!accepted) {
         throw new Error('Missing receipt')
       }
       setStatus('done')
@@ -146,7 +152,7 @@ export function QuoteForm() {
       <div hidden className="quote-honey" aria-hidden="true">
         <label>
           Website
-          <input name="_gotcha" tabIndex={-1} autoComplete="off" />
+          <input name={formSubmit ? '_honey' : '_gotcha'} tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       <input type="hidden" name="language" value={lang} />

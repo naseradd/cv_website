@@ -4,6 +4,10 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Layers3,
+  FileInput,
+  FileOutput,
+  ChartNoAxesColumn,
+  Sheet,
   Sparkles,
   Workflow,
 } from 'lucide-react'
@@ -12,6 +16,7 @@ import { personal } from '@/data/personal'
 import { freelanceCopy } from './copy'
 import { QuoteForm } from './QuoteForm'
 
+const excelIcons = [FileInput, FileOutput, ChartNoAxesColumn]
 const offerIcons = [Layers3, Workflow, Sparkles]
 
 export function Freelance() {
@@ -24,7 +29,17 @@ export function Freelance() {
         url.hash = 'tools'
         window.history.replaceState(window.history.state, '', url)
         document.getElementById('tools')?.scrollIntoView()
-      } else if (['/', '/fr/'].includes(url.pathname) && ['#expertise', '#projects', '#experience', '#about', '#contact', '#agentic-ai'].includes(url.hash)) {
+      } else if (
+        ['/', '/fr/'].includes(url.pathname) &&
+        [
+          '#expertise',
+          '#projects',
+          '#experience',
+          '#about',
+          '#contact',
+          '#agentic-ai',
+        ].includes(url.hash)
+      ) {
         url.pathname = url.pathname === '/fr/' ? '/fr/about/' : '/about/'
         window.location.replace(url)
       }
@@ -75,13 +90,19 @@ export function Freelance() {
               <section
                 key={pillar.id}
                 id={pillar.id}
-                className={pillar.examples.length > 1 ? 'offer-detail offer-with-cases' : 'offer-detail'}
+                className={
+                  pillar.examples.length > 1
+                    ? 'offer-detail offer-with-cases'
+                    : 'offer-detail'
+                }
                 aria-labelledby={pillar.id + '-title'}
                 tabIndex={-1}
               >
                 <div className="offer-description">
-                  <Icon size={24} aria-hidden="true" />
-                  <h2 id={pillar.id + '-title'}>{pillar.title}</h2>
+                  <h2 id={pillar.id + '-title'}>
+                    <Icon size={24} aria-hidden="true" />
+                    <span>{pillar.title}</span>
+                  </h2>
                   <p>{pillar.body}</p>
                 </div>
                 <div className="offer-cases">
@@ -90,7 +111,10 @@ export function Freelance() {
                       <h3>{example.title}</h3>
                       <p>{example.text}</p>
                       {'href' in example && example.href && (
-                        <a className="text-link" href={siteHref(example.href, lang)}>
+                        <a
+                          className="text-link"
+                          href={siteHref(example.href, lang)}
+                        >
                           {example.link}
                           <ArrowUpRight size={15} aria-hidden="true" />
                         </a>
@@ -102,6 +126,37 @@ export function Freelance() {
             )
           })}
         </div>
+        <section
+          id="excel"
+          className="excel-brief"
+          aria-labelledby="excel-title"
+        >
+          <div>
+            <h2 id="excel-title">
+              <Sheet aria-hidden="true" />
+              <span>{c.excel.title}</span>
+            </h2>
+            <p>{c.excel.body}</p>
+            <a className="text-link" href="#quote">
+              {c.excel.cta}
+              <ArrowDownRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <ul>
+            {c.excel.features.map((feature, index) => {
+              const Icon = excelIcons[index]
+              return (
+                <li key={feature.title}>
+                  <h3>
+                    <Icon size={20} aria-hidden="true" />
+                    <span>{feature.title}</span>
+                  </h3>
+                  <p>{feature.text}</p>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
         <section id="quote" className="quote" tabIndex={-1}>
           <div>
             <h2>{c.quote}</h2>
