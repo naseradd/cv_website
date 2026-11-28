@@ -5,7 +5,7 @@ import { personal } from '@/data/personal'
 import { site, resumes } from '@/data/site'
 import { LinkedInIcon } from '@/components/ui/LinkedInIcon'
 import { AnalyticsPreferences } from '@/components/ui/AnalyticsPreferences'
-import { trackResumeDownload } from '@/lib/analytics'
+import { trackResume } from '@/lib/analytics'
 
 export function Footer() {
   const { lang } = useLang()
@@ -30,14 +30,20 @@ export function Footer() {
           </a>
           {resumes.map((resume) => (
             <div className="footer-resume" key={resume.lang}>
-              <a href={resume.href} target="_blank" rel="noopener noreferrer">
+              <a
+                href={resume.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackResume('cv_view', lang, resume.lang, 'footer')}
+                onAuxClick={(event) => { if (event.button === 1) trackResume('cv_view', lang, resume.lang, 'footer') }}
+              >
                 CV {resume.lang.toUpperCase()}
                 <ArrowUpRight size={14} />
               </a>
               <a
                 href={resume.href}
                 download
-                onClick={() => trackResumeDownload(resume.lang)}
+                onClick={() => trackResume('cv_download', lang, resume.lang, 'footer')}
                 aria-label={`${copy.cvDownload} — ${resume.label}`}
               >
                 {copy.cvDownload}

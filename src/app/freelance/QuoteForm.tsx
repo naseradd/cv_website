@@ -98,7 +98,7 @@ export function QuoteForm() {
       clearTimeout(timeout)
       sending.current = false
     }
-    trackConfirmedQuote()
+    trackConfirmedQuote(lang)
   }
 
   if (status === 'done') {

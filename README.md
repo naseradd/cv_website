@@ -47,7 +47,9 @@ L’accueil `/` présente les trois mandats et des réalisations de Dany. L’an
 
 GitHub Pages lit la variable de dépôt `GA4_MEASUREMENT_ID` pour le domaine public. La préférence de confidentialité du visiteur commande le chargement de Google Analytics. Les paramètres publicitaires sont désactivés.
 
-Les rapports d’acquisition donnent la provenance du trafic. Dans le rapport « Événements », `cv_download` compte les clics de téléchargement du CV et `generate_lead` compte les confirmations positives du récepteur de soumissions dans le formulaire interactif. Les deux événements ne contiennent ni courriel ni texte de la demande. Les envois HTML sans JavaScript ne sont pas mesurés.
+- `section_view` enregistre une section par visite de page après deux secondes consécutives au centre de la fenêtre, dans un onglet visible. Les dimensions `page_group`, `section_id` et `site_language` permettent de comparer les sections en français et en anglais.
+- `cv_view` et `cv_download` mesurent les clics pour ouvrir ou télécharger le PDF. Sur ces événements, `section_id` indique l’emplacement du lien et `cv_language` la langue du PDF. `profile_section_before_cv_view` et `profile_section_before_cv_download` rattachent chaque clic aux sections déjà consultées sur la page de profil en cours.
+- `generate_lead` mesure les confirmations positives du récepteur de soumissions dans le formulaire interactif. Ses paramètres décrivent la page et le formulaire. Les envois HTML sans JavaScript ne sont pas mesurés.
 
 Pour tester hors production, construire puis lancer les tests avec le même `NEXT_PUBLIC_GA4_MEASUREMENT_ID=G-TEST000001`. Le scénario Analytics simule le domaine et les deux services externes.
 
