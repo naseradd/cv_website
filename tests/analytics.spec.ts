@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
 
 const origin = 'https://www.dany-naser.com'
 
@@ -21,6 +22,57 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.route('https://www.googletagmanager.com/**', route =>
     route.fulfill({ contentType: 'application/javascript', body: '' }))
 })
+
+for (const lang of ['fr', 'en'] as const) {
+  test(`centered consent dialog keeps choices explicit and keyboard accessible (${lang})`, async ({ page }) => {
+    const viewport = lang === 'fr' ? { width: 320, height: 640 } : { width: 1440, height: 900 }
+    await page.setViewportSize(viewport)
+    await page.goto(origin + (lang === 'fr' ? '/fr/' : '/?lang=en'))
+    const panel = page.getByRole('dialog', { name: lang === 'fr' ? 'Mesure d’audience' : 'Website analytics' })
+    const preferences = page.getByRole('button', { name: lang === 'fr' ? 'Préférences de confidentialité' : 'Privacy preferences' })
+    const accept = panel.getByRole('button', { name: lang === 'fr' ? 'Accepter' : 'Accept', exact: true })
+    const decline = panel.getByRole('button', { name: lang === 'fr' ? 'Refuser' : 'Decline', exact: true })
+    const close = panel.getByRole('button', { name: lang === 'fr' ? 'Fermer' : 'Close', exact: true })
+    await expect(panel).toBeVisible()
+    const box = (await panel.boundingBox())!
+    expect(Math.abs(box.x + box.width / 2 - viewport.width / 2)).toBeLessThan(1)
+    expect(Math.abs(box.y + box.height / 2 - viewport.height / 2)).toBeLessThan(1)
+    expect(box.height).toBeLessThan(viewport.height)
+    expect((await accept.boundingBox())!.width).toBeCloseTo((await decline.boundingBox())!.width, 0)
+    await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0)
+    await expect(panel.getByRole('heading')).toBeFocused()
+    await expect(new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze().then(result => result.violations)).resolves.toEqual([])
+    await decline.focus()
+    for (let i = 0; i < 7; i++) {
+      await page.keyboard.press('Tab')
+      expect(await panel.evaluate(element => element.contains(document.activeElement))).toBe(true)
+    }
+    await close.focus()
+    await page.keyboard.press('Shift+Tab')
+    await expect(accept).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(panel).not.toBeVisible()
+    expect(await page.evaluate(() => localStorage.getItem('portfolio-analytics-consent'))).toBeNull()
+    await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0)
+    await preferences.click()
+    await close.click()
+    await expect(preferences).toBeFocused()
+    await preferences.click()
+    await accept.click()
+    expect(await page.evaluate(() => localStorage.getItem('portfolio-analytics-consent'))).toBe('granted')
+    await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(1)
+    await preferences.click()
+    await close.click()
+    expect(await page.evaluate(() => localStorage.getItem('portfolio-analytics-consent'))).toBe('granted')
+    await page.reload()
+    await expect(panel).not.toBeVisible()
+    await preferences.click()
+    await decline.click()
+    await page.reload()
+    await expect(panel).not.toBeVisible()
+    await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0)
+  })
+}
 
 test('tracks sections after continuous visible dwell, once per page', async ({ page }) => {
   await page.goto(origin + '/fr/')

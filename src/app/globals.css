@@ -1647,27 +1647,46 @@ h3 {
 }
 .analytics-notice {
   position: fixed;
-  z-index: 54;
-  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
-  width: min(440px, calc(100% - 24px));
-  padding: 16px 20px;
+  inset: 0;
+  margin: auto;
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 28px;
   border: 1px solid #5c4e67;
-  border-radius: 10px;
+  border-radius: 16px;
   background: #201b26;
   color: #f3eff8;
   box-shadow: 0 8px 32px #0006;
 }
-.analytics-notice h2 { font-size: 20px; letter-spacing: -.025em; }
-.analytics-notice p { margin-block: 8px; font-size: 14px; line-height: 1.45; }
-.analytics-notice > div { display: flex; gap: 8px; }
-.analytics-notice button {
-  min-height: 40px;
-  padding: 6px 15px;
+.analytics-notice::backdrop { background: #08070bb3; }
+.analytics-notice h2 { padding-right: 30px; font-size: 24px; letter-spacing: -.025em; }
+.analytics-notice h2:focus { outline: none; }
+.analytics-notice p { margin-block: 16px; font-size: 14px; line-height: 1.6; }
+.analytics-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.analytics-actions button {
+  min-height: 46px;
+  padding: 10px 15px;
   border: 1px solid #9985ae;
-  border-radius: 5px;
-  font-size: 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
 }
 .analytics-notice button:hover, .analytics-notice button:focus-visible { background: #42354e; }
+.analytics-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+@media (max-width: 479px) {
+  .analytics-notice { padding: 24px 20px; }
+  .analytics-notice h2 { font-size: 21px; }
+}
 .footer-inner {
   display: flex;
   justify-content: space-between;
