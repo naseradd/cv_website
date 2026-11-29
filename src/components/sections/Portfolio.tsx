@@ -22,6 +22,7 @@ import { personal } from '@/data/personal'
 import { experiences } from '@/data/experience'
 import { ResumeLinks } from '@/components/ui/Resume'
 import { LinkedInIcon } from '@/components/ui/LinkedInIcon'
+import { LinkedInProfileLink } from '@/components/ui/LinkedInProfileLink'
 
 function SectionHeading({
   label,
@@ -410,16 +411,7 @@ export function AboutAndEducation() {
           <p className="eyebrow">{copy.aboutLabel}</p>
           <h2>{copy.aboutTitle}</h2>
           <p>{copy.aboutText}</p>
-          <a
-            className="text-link"
-            href={personal.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <LinkedInIcon />
-            LinkedIn
-            <ArrowUpRight size={17} />
-          </a>
+          <LinkedInProfileLink />
         </div>
         <div className="education-list">
           <span className="eyebrow">

@@ -4,7 +4,6 @@ export const freelanceCopy = {
     title: 'Développeur indépendant',
     accent: 'à Montréal.',
     intro: 'Je peux rejoindre votre équipe pour développer une fonctionnalité, créer un outil interne sur mesure ou connecter un agent IA aux logiciels que vous utilisez déjà.',
-    cta: 'Demander une soumission',
     indexLabel: 'Mes services',
     pillars: [
       {
@@ -69,7 +68,6 @@ export const freelanceCopy = {
     title: 'Independent developer',
     accent: 'in Montréal.',
     intro: 'I can join your team to ship a feature, build a custom internal tool, or connect an AI agent to the software you already use.',
-    cta: 'Request a quote',
     indexLabel: 'Services',
     pillars: [
       {

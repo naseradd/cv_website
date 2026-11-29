@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import { siteHref, useLang } from '@/lib/i18n'
 import { personal } from '@/data/personal'
+import { site } from '@/data/site'
+import { LinkedInProfileLink } from '@/components/ui/LinkedInProfileLink'
 import { freelanceCopy } from './copy'
 import { QuoteForm } from './QuoteForm'
 
@@ -55,10 +57,10 @@ export function Freelance() {
               {c.title} <em>{c.accent}</em>
             </h1>
             <p className="freelance-intro">{c.intro}</p>
-            <a className="button-primary" href="#quote">
-              {c.cta}
-              <ArrowUpRight size={17} />
-            </a>
+            <div className="linkedin-discovery">
+              <p>{site[lang].linkedinPrompt}</p>
+              <LinkedInProfileLink />
+            </div>
           </div>
           <nav className="offer-index" aria-labelledby="offer-index-title">
             <h2 id="offer-index-title">{c.indexLabel}</h2>

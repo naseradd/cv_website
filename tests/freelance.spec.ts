@@ -20,8 +20,10 @@ for (const width of [320, 375, 1440]) {
       await expect(page).toHaveURL(/\/fr\/about\/$/)
       await services.click()
       await expect(page).toHaveURL(/\/fr\/$/)
-      const cta = page.getByRole('link', { name: 'Demander une soumission' })
-      await expect(cta).toBeInViewport({ ratio: 1 })
+      const profile = page.locator('#hero .linkedin-profile-link')
+      await expect(profile).toHaveAccessibleName('Voir mon profil LinkedIn')
+      await expect(profile).toBeInViewport({ ratio: 1 })
+      await expect(page.locator('#hero a[href="#quote"]')).toHaveCount(0)
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -55,8 +57,8 @@ for (const width of [320, 375, 1440]) {
       }
       await expect(page.locator('#excel h2')).toContainText('Un logiciel sur mesure')
       await expect(page.locator('#excel + #quote')).toBeAttached()
-      await cta.click()
-      await expect(page.locator('#quote')).toBeFocused()
+      await page.locator('#quote').scrollIntoViewIfNeeded()
+      await expect(page.locator('#quote h2')).toHaveText('Demander une soumission')
       // Intercept the receiver on arbitrary SITE_URL targets, including a published portfolio.
       const form = page.locator('form.quote-form')
       const action = await form.evaluate((element: HTMLFormElement) => element.action)

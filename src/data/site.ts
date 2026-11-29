@@ -23,6 +23,8 @@ export const site = {
       'At Ubisoft Montréal, I lead the team behind Rainbow Six Siege’s internal monetization tools and own their roadmap.',
     cta: 'Let’s talk about your project',
     workCta: 'View my projects',
+    linkedinPrompt: 'Want to know more about my background?',
+    linkedinProfileCta: 'View my LinkedIn profile',
     proof: [
       ['Current role', 'Ubisoft · Rainbow Six Siege'],
       ['Main languages', 'TypeScript · Go · C#'],
@@ -187,6 +189,8 @@ export const site = {
       'Chez Ubisoft Montréal, je dirige l’équipe qui développe les outils internes de monétisation de Rainbow Six Siege et j’en définis la feuille de route.',
     cta: 'Parlons de votre projet',
     workCta: 'Voir mes réalisations',
+    linkedinPrompt: 'Vous voulez en savoir plus sur mon parcours ?',
+    linkedinProfileCta: 'Voir mon profil LinkedIn',
     proof: [
       ['Poste actuel', 'Ubisoft · Rainbow Six Siege'],
       ['Langages principaux', 'TypeScript · Go · C#'],

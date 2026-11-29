@@ -7,10 +7,11 @@ import {
   useSpring,
 } from 'framer-motion'
 import Image from 'next/image'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { personal } from '@/data/personal'
 import { site } from '@/data/site'
-import { siteHref, useLang } from '@/lib/i18n'
+import { useLang } from '@/lib/i18n'
+import { LinkedInProfileLink } from '@/components/ui/LinkedInProfileLink'
 
 export function Hero() {
   const { lang } = useLang()
@@ -105,15 +106,15 @@ export function Hero() {
             <p className="hero-role">{copy.heroRole}</p>
             <p className="hero-subtitle">{copy.heroSubtitle}</p>
             <p className="hero-bio">{copy.heroBio}</p>
-            <div className="hero-actions">
-              <a className="button-primary" href={siteHref('/', lang)}>
-                {lang === 'fr' ? 'Mes services freelance' : 'Freelance services'}
-                <ArrowUpRight size={18} />
-              </a>
-              <a className="text-link" href="#projects">
-                {copy.workCta}
-                <ArrowDown size={16} />
-              </a>
+            <div className="linkedin-discovery">
+              <p>{copy.linkedinPrompt}</p>
+              <div className="hero-actions">
+                <LinkedInProfileLink />
+                <a className="text-link" href="#projects">
+                  {copy.workCta}
+                  <ArrowDown size={16} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
           <motion.div
