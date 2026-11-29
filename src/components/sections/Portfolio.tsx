@@ -491,7 +491,7 @@ export function GetInTouch() {
           <h3>{copy.cvTitle}</h3>
           <p>{copy.cvText}</p>
         </div>
-        <ResumeLinks />
+        <ResumeLinks placement="contact" />
       </div>
     </section>
   )

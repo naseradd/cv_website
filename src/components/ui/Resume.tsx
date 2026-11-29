@@ -3,9 +3,9 @@ import { useId, useRef } from 'react'
 import { ArrowUpRight, Download, FileText, X } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
 import { resumes, site } from '@/data/site'
-import { trackResumeDownload } from '@/lib/analytics'
+import { trackResume, type ResumePlacement } from '@/lib/analytics'
 
-export function ResumeLinks() {
+export function ResumeLinks({ placement }: { placement: ResumePlacement }) {
   const { lang } = useLang()
   const copy = site[lang]
   return (
@@ -20,6 +20,8 @@ export function ResumeLinks() {
             href={resume.href}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackResume('cv_view', lang, resume.lang, placement)}
+            onAuxClick={(event) => { if (event.button === 1) trackResume('cv_view', lang, resume.lang, placement) }}
             aria-label={`${copy.cvOpen} — ${resume.label}`}
           >
             <span>{lang === 'fr' ? 'Consulter' : 'View'}</span>
@@ -28,7 +30,7 @@ export function ResumeLinks() {
           <a
             href={resume.href}
             download
-            onClick={() => trackResumeDownload(resume.lang)}
+            onClick={() => trackResume('cv_download', lang, resume.lang, placement)}
             aria-label={`${copy.cvDownload} — ${resume.label}`}
           >
             <Download size={17} />
@@ -102,7 +104,7 @@ export function ResumeButton() {
         <span className="eyebrow">DANY NASER ADDIN</span>
         <h2 id={titleId}>{copy.cvDialog}</h2>
         <p id={descriptionId}>{copy.cvDescription}</p>
-        <ResumeLinks />
+        <ResumeLinks placement="header" />
       </dialog>
     </>
   )
