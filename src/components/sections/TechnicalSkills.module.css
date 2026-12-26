@@ -1,0 +1,237 @@
+.header,
+.toggle,
+.skills button {
+  display: flex;
+  align-items: center;
+}
+
+.header,
+.skills button {
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.header {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.6vw, 2.625rem);
+  line-height: 1.12;
+}
+
+.toggle {
+  gap: .625rem;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.4;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.toggle input {
+  margin: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.skills {
+  margin-top: clamp(1rem, 3.4vw, 2.75rem);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.skills h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.85vw, 1.45rem);
+  padding: 1.375rem 0 .75rem;
+  border-top: 1px solid var(--line);
+}
+
+.skills[data-browse=true] h3 {
+  padding: 0;
+}
+
+.skills button {
+  width: 100%;
+  min-height: 44px;
+  padding: 1.1rem 0;
+  border: 0;
+  background: none;
+  letter-spacing: inherit;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.skills button::after {
+  content: '';
+  width: .42em;
+  height: .42em;
+  flex-shrink: 0;
+  margin: 0 .45rem .2rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.skills button[aria-expanded=true]::after {
+  transform: rotate(225deg);
+  margin-bottom: -.2rem;
+}
+
+.skills button:hover,
+.skills button[aria-expanded=true],
+.example dt {
+  color: var(--accent);
+}
+
+.example {
+  padding-bottom: 1.75rem;
+}
+
+.example p {
+  margin: 0;
+  max-width: 49ch;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -.029em;
+  text-wrap: pretty;
+}
+
+.example dl {
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: .85rem;
+  color: var(--muted);
+}
+
+.example dt {
+  font-weight: 700;
+  letter-spacing: -.012em;
+}
+
+.example dd {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+@media (max-width: 50rem) {
+  .toggle {
+    width: 100%;
+  }
+
+  .skills[data-browse=true] .example {
+    padding-top: .25rem;
+  }
+}
+
+@media (min-width: 38rem) {
+  .example dl {
+    grid-template-columns: minmax(8.5rem, 28%) 1fr;
+    gap: 1rem;
+  }
+
+  .example dl > div {
+    display: contents;
+  }
+}
+
+@media screen and (width > 50rem) {
+  .skills {
+    display: grid;
+    grid-template-columns: minmax(16rem, 32%) 1fr;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    border-bottom: 0;
+  }
+
+  .skills h3 {
+    grid-column: 1;
+    padding-block: 1.65rem;
+  }
+
+  .example {
+    grid-column: 2;
+    border-top: 1px solid var(--line);
+    padding: 1.65rem 0 2rem;
+  }
+
+  .skills[data-browse=true] {
+    grid-template-rows: repeat(6, auto);
+  }
+
+  .skills[data-browse=true] .example {
+    grid-row: 1 / -1;
+    align-self: start;
+    padding-top: 1.15rem;
+  }
+
+  .skills[data-browse=true] h3:last-of-type {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skills button {
+    height: 100%;
+    min-height: 4.625rem;
+  }
+
+  .skills button::after {
+    transform: rotate(-45deg);
+    margin-bottom: 0;
+    width: .36em;
+    height: .36em;
+  }
+
+  .skills button[aria-expanded=true]::after {
+    margin: 0 .1rem 0 0;
+    transform: none;
+    width: 1.4em;
+    height: 1.4em;
+    border: none;
+    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 16h14m-6-6 6 6-6 6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    border-radius: 50%;
+  }
+
+  .skills[data-browse=true] p {
+    font-size: clamp(1.45rem, 2.45vw, 2rem);
+    line-height: 1.29;
+    letter-spacing: -.037em;
+  }
+
+  .skills[data-browse=true] dl {
+    margin-top: 1.8rem;
+    row-gap: 1.25rem;
+    font-size: 1.0625rem;
+  }
+}
+
+@media print {
+  .toggle,
+  .skills button::after {
+    display: none;
+  }
+
+  .example[hidden] {
+    display: block !important;
+  }
+
+  .example {
+    break-inside: avoid;
+  }
+
+  .skills h3,
+  .header {
+    break-after: avoid;
+  }
+
+  .example p {
+    font-size: 1.1rem;
+  }
+}

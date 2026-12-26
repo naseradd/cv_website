@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { ExternalLink, BookOpen, Newspaper } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
-import { researchLinks } from '@/data/research'
+import { paperTitle, researchLinks } from '@/data/research'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { Reveal } from '@/components/ui/Reveal'
 
@@ -56,8 +56,7 @@ export function Publication() {
 
                 {/* Title */}
                 <h3 className="font-display text-lg md:text-2xl font-bold text-[#f5f5f0] leading-snug mb-4 max-w-[680px]">
-                  Design and Test of an Adaptive Augmented Reality Interface to
-                  Manage Systems to Assist Critical Missions
+                  <span lang="en">{paperTitle}</span>
                 </h3>
 
                 {/* Authors + ref */}

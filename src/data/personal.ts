@@ -36,7 +36,7 @@ export const personal = {
     {
       degreeKey: 'edu.esisar.degree',
       specKey: 'edu.esisar.spec',
-      school: 'Institut polytechnique de Grenoble — Esisar',
+      school: 'Polytechnique Grenoble - Esisar',
       country: 'France',
       period: '2013 – 2018',
       gpa: '3.3 / 4.0',

@@ -1,7 +1,9 @@
 'use client'
 import { siteHref, useLang } from '@/lib/i18n'
+import { personal } from '@/data/personal'
 import { site } from '@/data/site'
 import { ResumeButton } from '@/components/ui/Resume'
+import './chrome.css'
 
 export function Navbar({ freelance = false }: { freelance?: boolean }) {
   const { lang, setLang } = useLang()
@@ -17,17 +19,16 @@ export function Navbar({ freelance = false }: { freelance?: boolean }) {
           <a
             className="wordmark"
             href={siteHref('/', lang)}
-            aria-label={french ? 'Dany Naser Addin — Accueil' : 'Dany Naser Addin — Home'}
+            aria-label={`${personal.name} — ${french ? 'Accueil' : 'Home'}`}
           >
-            Dany<span className="wordmark-rest"> Naser Addin</span>
-            <span className="brand-dot" />
+            {personal.firstName}<span className="wordmark-rest"> {personal.lastName}</span>
           </a>
           <div className="nav-pages">
-            <a href={siteHref('/', lang)} aria-current={freelance ? 'page' : undefined}>
-              {french ? 'Services freelance' : 'Freelance services'}
+            <a href={freelance ? '#services' : siteHref('/#services', lang)}>
+              Services
             </a>
-            <a href={siteHref('/about/', lang)} aria-current={freelance ? undefined : 'page'} lang="en">
-              About me
+            <a href={siteHref('/about/', lang)} aria-current={freelance ? undefined : 'page'}>
+              {french ? 'Expérience' : 'Experience'}
             </a>
           </div>
           <div className="nav-controls">
@@ -36,9 +37,11 @@ export function Navbar({ freelance = false }: { freelance?: boolean }) {
               role="group"
               aria-label={french ? 'Langue' : 'Language'}
             >
-              {(['en', 'fr'] as const).map((value) => (
+              {(['fr', 'en'] as const).map((value) => (
                 <button
                   key={value}
+                  type="button"
+                  lang={value}
                   aria-pressed={lang === value}
                   aria-label={value === 'en' ? 'English' : 'Français'}
                   onClick={() => setLang(value)}
@@ -47,7 +50,7 @@ export function Navbar({ freelance = false }: { freelance?: boolean }) {
                 </button>
               ))}
             </div>
-            <ResumeButton />
+            {!freelance && <ResumeButton />}
           </div>
         </div>
       </nav>

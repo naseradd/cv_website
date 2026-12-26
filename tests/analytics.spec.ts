@@ -9,7 +9,11 @@ function events(page: Page) {
 }
 
 function center(page: Page, selector: string) {
-  return page.locator(selector).evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  return page.locator(selector).evaluate(node => {
+    // The observer uses the viewport midpoint, not the scroll area below the fixed header.
+    const rect = node.getBoundingClientRect()
+    window.scrollBy({ top: rect.top + (rect.height - window.innerHeight) / 2, behavior: 'instant' })
+  })
 }
 
 test.beforeEach(async ({ page, baseURL }) => {
@@ -75,9 +79,11 @@ for (const lang of ['fr', 'en'] as const) {
 }
 
 test('tracks sections after continuous visible dwell, once per page', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 540 })
   await page.goto(origin + '/fr/')
   expect(await events(page)).toEqual([])
   await page.getByRole('button', { name: 'Accepter' }).click()
+  await page.getByText('J’ai un projet en tête', { exact: true }).click()
   await center(page, '#engineering')
   await page.waitForTimeout(1_100)
   await page.evaluate(() => {
@@ -96,10 +102,12 @@ test('tracks sections after continuous visible dwell, once per page', async ({ p
   expect(await events(page)).not.toContainEqual(section)
   await expect.poll(() => events(page)).toContainEqual(section)
 
+  await page.locator('#services').getByText('Je veux gagner du temps', { exact: true }).click()
   await center(page, '#tools')
   await expect.poll(() => events(page)).toContainEqual(['event', 'section_view', {
     page_group: 'services', site_language: 'fr', section_id: 'tools',
   }])
+  await page.getByText('J’ai un projet en tête', { exact: true }).click()
   await center(page, '#engineering')
   await page.waitForTimeout(2_100)
   expect((await events(page)).filter(event => (event[2] as { section_id?: string })?.section_id === 'engineering'))
@@ -134,35 +142,50 @@ test('distinguishes CV actions, placement, PDF language and earlier profile sect
 
 test('counts positive acknowledgements only and never includes form contents', async ({ page }) => {
   let accepted = false
-  await page.route('https://formsubmit.co/ajax/**', route =>
+  await page.route('**/*', route =>
+    route.request().method() === 'POST' ? route.abort() : route.fallback())
+  await page.route('https://formsubmit.co/**', route =>
     route.fulfill({ json: { success: accepted } }))
   await page.route(origin + '/api/quote', route => route.fulfill({ json: { ok: accepted } }))
 
-  await page.goto(origin + '/fr/')
+  const downloadCV = async () => {
+    await page.getByRole('button', { name: 'CV', exact: true }).click()
+    await page.getByRole('dialog').locator('a[download]').first().click()
+    await page.keyboard.press('Escape')
+  }
+  await page.goto(origin + '/fr/about/')
   await page.getByRole('button', { name: 'Refuser' }).click()
   await page.reload()
   const preferences = page.getByRole('button', { name: 'Préférences de confidentialité' })
   await expect(preferences).toBeVisible()
   expect(await page.locator('script[src*="googletagmanager.com"]').count()).toBe(0)
-  await page.locator('footer a[download]').first().click()
+  await downloadCV()
   expect(await events(page)).toEqual([])
 
   await preferences.click()
   await page.getByRole('button', { name: 'Accepter' }).click()
-  await page.locator('footer a[download]').first().click()
-  const context = { page_group: 'services', site_language: 'fr' }
+  await downloadCV()
   expect(await events(page)).toContainEqual([
-    'event', 'cv_download', { ...context, section_id: 'footer', cv_language: 'fr' },
+    'event', 'cv_download', { page_group: 'profile', site_language: 'fr', section_id: 'header', cv_language: 'fr' },
   ])
+  await page.goto(origin + '/fr/')
+  const context = { page_group: 'services', site_language: 'fr' }
+  await page.getByRole('link', { name: 'M’écrire', exact: true }).click()
   const form = page.locator('form.quote-form')
-  await form.locator('[name=email]').fill('visitor@example.test')
+  await form.locator('[name=name]').fill('Private test name')
+  await form.getByRole('button', { name: 'Continuer' }).click()
+  await form.getByRole('button', { name: 'Site ou logiciel' }).click()
   await form.locator('textarea').fill('Private test message')
-  await form.getByRole('button').click()
+  await form.getByRole('button', { name: 'Continuer' }).click()
+  await form.locator('[name=email]').fill('visitor@example.test')
+  await form.getByRole('button', { name: 'Voir l’aperçu' }).click()
+  const send = form.getByRole('button', { name: 'Envoyer', exact: true })
+  await send.click()
   await expect(form.getByRole('alert')).toBeVisible()
   expect((await events(page)).filter(event => event[1] === 'generate_lead')).toEqual([])
 
   accepted = true
-  await form.getByRole('button').click()
+  await send.click()
   await expect(page.getByRole('heading', { name: 'Demande reçue' })).toBeVisible()
   expect((await events(page)).filter(event => event[1] === 'generate_lead')).toEqual([
     ['event', 'generate_lead', { ...context, section_id: 'quote', method: 'quote_form' }],
@@ -170,10 +193,14 @@ test('counts positive acknowledgements only and never includes form contents', a
   const payloads = JSON.stringify(await events(page))
   expect(payloads).not.toContain('visitor@example.test')
   expect(payloads).not.toContain('Private test message')
+  expect(payloads).not.toContain('Private test name')
+  expect(payloads).not.toContain('Site ou logiciel')
+  await page.getByRole('link', { name: 'Fermer', exact: true }).click()
 
   await preferences.click()
   await page.getByRole('button', { name: 'Refuser' }).click()
+  await page.goto(origin + '/fr/about/')
   const eventCount = (await events(page)).length
-  await page.locator('footer a[download]').first().click()
+  await downloadCV()
   expect(await events(page)).toHaveLength(eventCount)
 })

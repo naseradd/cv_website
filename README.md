@@ -28,11 +28,11 @@ Pour contrôler une version publiée : `SITE_URL=https://www.dany-naser.com npm 
 - `src/app/globals.css` : styles responsive et effets, avec réduction du mouvement.
 
 Les pages `/fr/` et `/fr/about/` contiennent le HTML et les aperçus de partage français, même sans JavaScript. Le HTML de `/` et `/about/` est en anglais. Les anciens liens `?lang=fr` ouvrent la version française dans le navigateur. Le site
-reste utilisable si le stockage navigateur est désactivé. Les illustrations des projets
-sont schématiques : elles n’exposent aucune donnée financière ou interne réelle.
-Photo Dash est présenté comme un produit personnel en développement.
+reste utilisable si le stockage navigateur est désactivé. L’accueil propose deux parcours : décrire un projet ou découvrir l’expérience de Dany. Le bouton CV se trouve uniquement dans la navigation de la page Expérience. Sans JavaScript, les liens PDF apparaissent à la fin de cette page. Les écoles mènent aux diplômes sur la page Expérience, et le lien arXiv à la prépublication sur les drones et la réalité augmentée.
+Les postes sont regroupés par employeur, du plus récent au plus ancien. Chaque poste se déplie indépendamment.
+La galerie présente le [visuel officiel de Rainbow Six Siege X](https://www.ubisoft.com/en-us/game/rainbow-six/siege) (© Ubisoft), des budgets fictifs, une partie de démonstration et le prototype de recherche. Les visuels conservent leurs proportions dans la galerie et en grand format.
 
-L’accueil `/` présente les trois mandats et des réalisations de Dany. L’ancienne adresse `/freelance/` affiche aussi l’accueil. L’onglet `/about/` regroupe parcours, projets et CV. Les anciens liens vers les sections du portfolio restent utilisables. Le formulaire envoie le besoin et le courriel du prospect par POST. Les textes et la mise en page sont dans `src/app/freelance/`.
+L’accueil `/` présente le CV court et le courriel de Dany. « M’écrire » ouvre un formulaire par étapes : nom, sujet, message et courriel. Depuis un service précis, le sujet est présélectionné et le visiteur commence par son message avant de donner son nom et son courriel. Il peut préciser une échéance, relire sa demande et modifier le sujet avant l’envoi. Changer de service conserve le brouillon. L’ancienne adresse `/freelance/` affiche aussi l’accueil. « Profil » mène à `/about/`, qui regroupe expérience, projets, compétences techniques, travail avec des agents IA et CV. Les anciens liens vers les sections du portfolio restent utilisables. Les textes et la mise en page de l’accueil sont dans `src/app/freelance/`.
 
 ## Réception des demandes
 

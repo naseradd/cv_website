@@ -1,64 +1,39 @@
 'use client'
-import { ArrowUpRight, ArrowUp } from 'lucide-react'
+import { ArrowUp, Mail } from 'lucide-react'
+import { LinkedInIcon } from '@/components/ui/LinkedInIcon'
 import { siteHref, useLang } from '@/lib/i18n'
 import { personal } from '@/data/personal'
-import { site, resumes } from '@/data/site'
-import { LinkedInIcon } from '@/components/ui/LinkedInIcon'
+import { site } from '@/data/site'
 import { AnalyticsPreferences } from '@/components/ui/AnalyticsPreferences'
-import { trackResume } from '@/lib/analytics'
+import { FooterPreview } from './FooterPreview'
 
 export function Footer() {
   const { lang } = useLang()
   const copy = site[lang]
   return (
-    <footer className="site-footer">
-      <div className="shell footer-inner">
-        <div>
-          <a className="wordmark" href={siteHref('/', lang)}>
-            Dany Naser Addin
-            <span className="brand-dot" />
-          </a>
-          <p>© {new Date().getFullYear()}</p>
+    <>
+      <FooterPreview french={lang === 'fr'} />
+      <footer id="contact" className="site-footer">
+      <div className="shell footer-inner" id="signature">
+        <div className="footer-meta">
+          <span>© {new Date().getFullYear()} <a className="wordmark" href={siteHref('/', lang)}>{personal.name}</a></span>
           <AnalyticsPreferences />
         </div>
-        <div className="footer-links">
-          <a href={siteHref('/about/', lang)} lang="en">About me</a>
-          <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">
+        <div className="footer-contact">
+          <a href={`mailto:${personal.email}`}>
+            <Mail size={17} strokeWidth={1.7} aria-hidden="true" />
+            {personal.email}
+          </a>
+          <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" aria-label={copy.linkedinProfileCta}>
             <LinkedInIcon />
             LinkedIn
-            <ArrowUpRight size={14} />
-          </a>
-          {resumes.map((resume) => (
-            <div className="footer-resume" key={resume.lang}>
-              <a
-                href={resume.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackResume('cv_view', lang, resume.lang, 'footer')}
-                onAuxClick={(event) => { if (event.button === 1) trackResume('cv_view', lang, resume.lang, 'footer') }}
-              >
-                CV {resume.lang.toUpperCase()}
-                <ArrowUpRight size={14} />
-              </a>
-              <a
-                href={resume.href}
-                download
-                onClick={() => trackResume('cv_download', lang, resume.lang, 'footer')}
-                aria-label={`${copy.cvDownload} — ${resume.label}`}
-              >
-                {copy.cvDownload}
-              </a>
-            </div>
-          ))}
-          <a
-            className="back-top icon-button"
-            href="#hero"
-            aria-label={copy.backTop}
-          >
-            <ArrowUp size={19} />
           </a>
         </div>
+        <a className="back-top icon-button" href="#hero" aria-label={copy.backTop}>
+          <ArrowUp size={18} aria-hidden="true" />
+        </a>
       </div>
-    </footer>
+      </footer>
+    </>
   )
 }

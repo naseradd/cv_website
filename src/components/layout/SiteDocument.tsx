@@ -52,7 +52,7 @@ const personJsonLd = {
   knowsLanguage: ['French', 'English'],
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Polytechnique Montréal' },
-    { '@type': 'CollegeOrUniversity', name: 'Polytechnique Grenoble' },
+    { '@type': 'CollegeOrUniversity', name: 'Polytechnique Grenoble - Esisar' },
   ],
   sameAs: [personal.linkedin],
   address: {

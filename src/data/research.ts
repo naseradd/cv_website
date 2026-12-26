@@ -1,4 +1,6 @@
-// Reference links for the legacy publication component, outside the active page bundle.
+export const paperTitle =
+  'Design and Test of an adaptive augmented reality interface to manage systems to assist critical missions'
+
 export const researchLinks = {
   arxiv: 'https://arxiv.org/abs/2103.14160',
   techxplore:

@@ -8,10 +8,10 @@ export const metadata = siteMetadata('en', 'home')
 
 export default function Home() {
   return (
-    <>
+    <div className="folio">
       <Navbar freelance />
       <Freelance />
       <Footer />
-    </>
+    </div>
   )
 }

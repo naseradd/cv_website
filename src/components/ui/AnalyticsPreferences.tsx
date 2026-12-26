@@ -14,7 +14,7 @@ const copy = {
   },
   en: {
     title: 'Website analytics', settings: 'Privacy preferences',
-    body: 'With your permission, I use Google Analytics cookies to count visits, see which sections you visit and which links you click to view or download my résumé, and count the quote requests I receive. I can also see how visitors found my site and roughly where they’re visiting from. You can change your choice at the bottom of the page.',
+    body: 'With your permission, I use Google Analytics cookies to count visits, see which sections you visit and which links you click to view or download my CV, and count the quote requests I receive. I can also see how visitors found my site and roughly where they’re visiting from. You can change your choice at the bottom of the page.',
     accept: 'Accept', decline: 'Decline', close: 'Close',
     granted: 'Analytics are currently on.', denied: 'Analytics are currently off.',
   },

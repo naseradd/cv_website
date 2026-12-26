@@ -19,6 +19,16 @@ from uuid import UUID, uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_HOSTS = {'127.0.0.1', 'localhost', '::1'}
+QUOTE_FIELDS = {'name', 'email', 'topic', 'message', 'language', 'request_id', '_subject', '_gotcha'}
+TOPICS = {
+    'fr': {'Site ou logiciel', 'Automatisation', 'Tester ou intégrer l’IA', 'Renfort technique', 'Autre sujet'},
+    'en': {'Website or software', 'Automation', 'Explore AI or add it to your workflow', 'Engineering support', 'Something else'},
+}
+MAILBOX = re.compile(
+    r"[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*"
+    r"@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+    r"(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*"
+)
 
 
 class PreviewServer(ThreadingHTTPServer):
@@ -35,28 +45,38 @@ class Preview(SimpleHTTPRequestHandler):
             origin = self.headers.get('Origin')
             if host not in LOCAL_HOSTS or (origin and urlsplit(origin).hostname not in LOCAL_HOSTS):
                 return self.send_error(403)
+            if self.headers.get('Sec-Fetch-Site') == 'cross-site':
+                return self.send_error(403)
             if self.headers.get_content_type() != 'application/x-www-form-urlencoded':
                 return self.send_error(415)
             length = int(self.headers.get('Content-Length', 0))
             if not 0 < length <= 40000:
                 return self.send_error(413)
             self.connection.settimeout(8)
-            data = parse_qs(self.rfile.read(length).decode(), max_num_fields=12)
-            def field(name):
-                return data.get(name, [''])[0].strip()
-            email, message = field('email'), field('message')
-            if not re.fullmatch(r'[^\s@<>\x00-\x1f]+@[^\s@<>\x00-\x1f]+', email) or len(email) > 254:
+            data = parse_qs(self.rfile.read(length).decode(), keep_blank_values=True,
+                            strict_parsing=True, errors='strict', max_num_fields=len(QUOTE_FIELDS))
+            if data.keys() - QUOTE_FIELDS or any(len(values) != 1 for values in data.values()):
+                return self.send_error(400)
+            fields = {key: values[0] for key, values in data.items()}
+            language, topic = fields.get('language'), fields.get('topic')
+            if language not in TOPICS or topic not in TOPICS[language] or fields.get('_gotcha'):
                 return self.send_error(422)
-            if not 0 < len(message) <= 3000 or field('_gotcha'):
+            name, email = fields.get('name', ''), fields.get('email', '')
+            if not name.strip() or len(name) > 120 or not name.isprintable():
                 return self.send_error(422)
-            req_id = str(UUID(field('request_id'))) if field('request_id') else str(uuid4())
+            if len(email) > 254 or not MAILBOX.fullmatch(email) or len(email.partition('@')[0]) > 64:
+                return self.send_error(422)
+            message = fields.get('message', '').replace('\r\n', '\n')
+            if not message.strip() or len(message) > 3000 or re.search(r'[\x00-\x08\x0b-\x1f\x7f]', message):
+                return self.send_error(422)
+            req_id = str(UUID(fields['request_id'])) if 'request_id' in fields else str(uuid4())
         except (ValueError, UnicodeError, TimeoutError):
             return self.send_error(400)
         try:
-            self.store(req_id, email, message, field('language'))
+            self.store(req_id, email, message.strip(), language, name.strip(), topic)
         except OSError:
             return self.send_error(503)
-        french = field('language') == 'fr'
+        french = language == 'fr'
         if 'application/json' in self.headers.get('Accept', ''):
             content_type, body = 'application/json', json.dumps({'ok': True}).encode()
         else:
@@ -75,9 +95,9 @@ class Preview(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def store(self, req_id, email, message, language):
+    def store(self, req_id, email, message, language, name, topic):
         # Identical retries share a receipt. The inbox sits outside the HTTP document root.
-        digest = sha256((email + '\n' + message).encode()).hexdigest()[:16]
+        digest = sha256(json.dumps([email, name, topic, message]).encode()).hexdigest()[:16]
         target = self.server.inbox / f'{req_id}-{digest}.eml'
         mail = EmailMessage(policy=SMTP)
         mail['To'] = 'contact@dany-naser.com'
@@ -85,7 +105,8 @@ class Preview(SimpleHTTPRequestHandler):
         mail['Reply-To'] = email
         mail['Subject'] = 'Demande de soumission' if language == 'fr' else 'Freelance quote request'
         mail['Date'] = format_datetime(datetime.now(timezone.utc))
-        mail.set_content(f'{email}\n\n{message}')
+        details = '\n'.join(value for value in (name, email, topic) if value)
+        mail.set_content(f'{details}\n\n{message}')
         with tempfile.NamedTemporaryFile(dir=self.server.inbox) as tmp:
             tmp.write(mail.as_bytes())
             tmp.flush()

@@ -1,0 +1,153 @@
+.anchor, .dock {
+  position: relative;
+  height: 0;
+  z-index: 2;
+}
+.dock {
+  position: sticky;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.dock + footer > div { border-top-color: transparent; }
+.dock .divider {
+  top: -16px;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+.dock .divider > svg { pointer-events: auto; cursor: pointer; }
+.dock .divider > svg * { pointer-events: none; }
+.dock .divider:focus-visible { outline-offset: -2px; }
+@media (max-width: 760px) {
+  .dock { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .dock .divider { top: -12px; }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none), print {
+  .dock { display: none; }
+  .dock + footer > div { border-top-color: var(--line); }
+}
+.signature {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  transform: translate(-50%, -50%);
+  width: 94px;
+  height: 44px;
+  padding: 0 13px;
+  color: var(--accent);
+  background: var(--bg);
+  border: none;
+  border-radius: 22px;
+}
+.signature svg { display: block; width: 100%; }
+.signature[aria-pressed='true'] * { animation-play-state: paused; }
+.orbit { transform: translateX(19px); }
+@media (prefers-reduced-motion: no-preference) {
+  .smile { animation: salute 6s cubic-bezier(.45,0,.2,1) infinite; }
+  .wave path { animation: breathe 5s ease-in-out infinite; }
+  .wave path:last-child { animation-delay: -1.25s; opacity: .35; }
+  .orbit { animation: revolve 7s linear infinite; }
+  .code path { animation: open 5.5s ease-in-out infinite; }
+  .code path:nth-child(2) { animation-name: slash; }
+  .code path:last-child { --shift: 5px; }
+}
+@keyframes salute {
+  0%, 14%, 100% { transform: rotate(-90deg); }
+  34%, 70% { transform: rotate(0); }
+  48% { transform: translateY(-2px) rotate(0); }
+  82% { transform: rotate(-90deg); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scaleY(.12); }
+  25% { transform: scaleY(1.18); }
+  75% { transform: scaleY(-1.18); }
+}
+@keyframes revolve {
+  from { transform: scaleY(.39) rotate(0turn) translateX(19px) rotate(0turn) scaleY(2.5641); }
+  to { transform: scaleY(.39) rotate(1turn) translateX(19px) rotate(-1turn) scaleY(2.5641); }
+}
+@keyframes open {
+  0%, 100% { transform: translateX(0); }
+  45%, 55% { transform: translateX(var(--shift, -5px)); }
+}
+@keyframes slash {
+  0%, 100% { transform: scaleY(1); }
+  45%, 55% { transform: scaleY(.25); opacity: .34; }
+}
+.divider {
+  position: absolute;
+  inset: -17px 0 auto;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+.divider > span { position: absolute; inset: 0; }
+.swell, .silk { background: var(--bg); }
+.divider > svg {
+  position: relative;
+  margin: auto;
+  display: block;
+  width: 64px;
+  height: 100%;
+  background: var(--bg);
+}
+.divider .code path { animation-duration: 6s; }
+.divider .echo + svg .code path { animation-delay: -1.6s; }
+.divider span svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  opacity: .62;
+  animation: drift 9s linear infinite;
+}
+.silk svg:first-child { opacity: .48; animation-duration: 11s; }
+.silk svg:last-child { opacity: .28; animation: drift 8s linear infinite reverse; }
+.glint::before, .echo::before, .echo::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 38%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentColor 84%, transparent);
+  animation: sweep 7s cubic-bezier(.42,0,.58,1) infinite;
+}
+.echo::before, .echo::after {
+  width: 50%;
+  background: linear-gradient(90deg, transparent 12%, currentColor 58%, transparent 95%);
+  animation: echo 6s cubic-bezier(.2,.55,.38,1) infinite;
+}
+.echo::before { scale: -1 1; animation-name: reply; }
+.divider[aria-pressed='true'] span svg,
+.divider[aria-pressed='true'] .code path,
+.divider[aria-pressed='true'] span::before,
+.divider[aria-pressed='true'] span::after { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes sweep {
+  0% { transform: translateX(-100%); }
+  85%, 100% { transform: translateX(264%); }
+}
+@keyframes echo {
+  0% { transform: translateX(50%); opacity: 0; }
+  20% { opacity: .8; }
+  90%, 100% { transform: translateX(200%); opacity: 0; }
+}
+@keyframes reply {
+  0% { transform: translateX(-50%); opacity: 0; }
+  20% { opacity: .8; }
+  90%, 100% { transform: translateX(100%); opacity: 0; }
+}
+@media (max-width: 760px) {
+  .divider { top: -13px; height: 24px; }
+  .divider > svg { width: 42px; }
+  .divider span::before, .divider span::after { top: 11px; }
+}
+@media (prefers-reduced-motion: reduce), print { .signature, .divider { display: none; } }

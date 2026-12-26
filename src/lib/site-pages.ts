@@ -4,22 +4,22 @@ type Page = 'home' | 'about'
 const descriptions = {
   fr: {
     home: [
-      'Dany Naser Addin — Développeur indépendant à Montréal',
-      'Renfort full-stack et architecture, outils internes sur mesure et agents IA reliés à vos logiciels. Découvrez mes réalisations et demandez une soumission.',
+      'Dany Naser Addin — Ingénieur informatique à Montréal',
+      'Sites web, logiciels sur mesure, automatisation et accompagnement en IA. Consultez mon CV ou parlez-moi de votre projet.',
     ],
     about: [
-      'À propos de Dany Naser Addin',
+      'Expérience et CV — Dany Naser Addin',
       'Mon travail sur Rainbow Six Siege chez Ubisoft Montréal, mes projets logiciels, ma formation et mon CV.',
     ],
   },
   en: {
     home: [
-      'Dany Naser Addin — Freelance software developer in Montréal',
-      'Full-stack development and architecture, custom internal tools and AI agents connected to your software. See my work or request a quote.',
+      'Dany Naser Addin — Computer Engineer in Montréal',
+      'Custom websites, software, automation and AI training. Browse my CV or tell me about your project.',
     ],
     about: [
-      'About me — Dany Naser Addin',
-      'My work on Rainbow Six Siege at Ubisoft Montréal, my software projects, education and résumé.',
+      'Experience and CV — Dany Naser Addin',
+      'My work on Rainbow Six Siege at Ubisoft Montréal, my software projects, education and CV.',
     ],
   },
 }

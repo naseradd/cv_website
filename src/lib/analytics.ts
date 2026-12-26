@@ -23,13 +23,13 @@ let collecting = false
 let stopSectionViews: (() => void) | undefined
 
 const sectionsByGroup = {
-  services: { hero: 'intro', engineering: 'engineering', tools: 'tools', ai: 'ai', excel: 'excel', quote: 'quote' },
+  services: { hero: 'intro', engineering: 'engineering', tools: 'tools', ai: 'ai', support: 'support', quote: 'quote' },
   profile: { hero: 'presentation', expertise: 'expertise', 'agentic-ai': 'agentic-ai', projects: 'projects',
     experience: 'experience', about: 'education', contact: 'contact' },
 }
 
 type ResumeAction = 'cv_view' | 'cv_download'
-export type ResumePlacement = 'header' | 'contact' | 'footer'
+export type ResumePlacement = 'header' | 'hero' | 'contact' | 'footer'
 const viewed = new Set<string>()
 const profileSections = new Map<string, SiteLanguage>()
 
